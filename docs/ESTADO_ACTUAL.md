@@ -2,7 +2,7 @@
 
 ## Banking Intelligence · Diseño técnico BI-02
 
-El primer piloto ya tiene una propuesta de [diseño técnico](BI_V01_TECHNICAL_DESIGN.md), [contrato](BI_MOVEMENT_CONTRACT.md), [taxonomía](BI_CLASSIFICATION_TAXONOMY.md) y [casos sintéticos](BI_TEST_CASES.md). En `tesoriq/banking-intelligence-v01`, derivada de `d58383f`, quedaron [aprobadas la política de identidad y deduplicación, el perfil CSV inicial y la taxonomía con sus reglas de evidencia](DECISIONES.md#aprobación-técnica-de-banking-intelligence-v01--29-de-noviembre-de-2026). La implementación está pendiente. El [estado de estabilización](PRUEBAS.md#revisión-bi-02--29-de-noviembre-de-2026) diferencia la evidencia local y la evidencia parcial de la app existente.
+El primer piloto ya tiene una propuesta de [diseño técnico](BI_V01_TECHNICAL_DESIGN.md), [contrato](BI_MOVEMENT_CONTRACT.md), [taxonomía](BI_CLASSIFICATION_TAXONOMY.md) y [casos sintéticos](BI_TEST_CASES.md). En `tesoriq/banking-intelligence-v01`, derivada de `d58383f`, quedaron [aprobadas la política de identidad y deduplicación, el perfil CSV inicial y la taxonomía con sus reglas de evidencia](DECISIONES.md#aprobación-técnica-de-banking-intelligence-v01--29-de-noviembre-de-2026). El piloto Python BI-03 está implementado y verificado localmente con datos sintéticos. La incorporación a Streamlit espera autorización. [Informe](BI_V01_PILOT_REPORT.md) El [estado de estabilización](PRUEBAS.md#revisión-bi-02--29-de-noviembre-de-2026) diferencia la evidencia local y la evidencia parcial de la app existente.
 
 ## Actualización de estabilización
 

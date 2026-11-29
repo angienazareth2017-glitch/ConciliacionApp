@@ -13,7 +13,7 @@ La rama que figura en el registro de Streamlit Cloud es `tesoriq/estabilizacion-
 
 Se repitió `python -m unittest discover -s tests -v` en la base `d58383f` con Python 3.12 y Streamlit 1.67.0. Pasaron **5 de 5** pruebas locales con datos sintéticos y SQLite en memoria como doble de pruebas. Los cuatro casos unitarios sintéticos de las reglas C1–C4 también se ejecutaron localmente. Esta revisión no ejecutó pruebas en Streamlit Cloud, ni se conectó a PostgreSQL desplegado, ni reinició o restauró un entorno. La [guía histórica](#prueba-guiada-de-aceptación-en-streamlit-cloud) se conserva como referencia de evidencias a obtener, sujeta al alcance que se autorice para el entorno actual.
 
-Para BI-02 se verificaron la aritmética del oráculo sintético y la coherencia de referencias de categorías y reglas. Los 24 [casos BI](BI_TEST_CASES.md) son especificaciones. La ejecución de esos casos queda pendiente de implementar el motor.
+Para BI-02 se verificaron la aritmética del oráculo sintético y la coherencia de referencias de categorías y reglas. Los 24 [casos BI](BI_TEST_CASES.md) fueron ejecutados localmente durante BI-03. [Resultados individuales y regresión](BI_V01_PILOT_REPORT.md#resultados-individuales). Ninguna prueba de BI-03 cambia el estado de EST-01 a EST-04.
 
 ## Cierre de estabilización · 28 de noviembre de 2026
 

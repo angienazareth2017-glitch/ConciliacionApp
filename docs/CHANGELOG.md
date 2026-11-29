@@ -1,5 +1,11 @@
 # Historial de cambios de TESORIQ PRO
 
+## 29 de noviembre de 2026 · Piloto local BI-03
+
+- Implementa el paquete Python local con tres modalidades sintéticas, identidad, evidencia y clasificación trazable de solo lectura.
+- Pasan 24 casos BI, cuatro controles C1–C4 y cinco pruebas existentes de la aplicación. [Informe y reproducción](BI_V01_PILOT_REPORT.md)
+- La integración en Streamlit queda pendiente de autorización.
+
 ## 29 de noviembre de 2026 · Diseño BI-02 y aprobación técnica
 
 - Documenta el piloto de lectura de una cuenta sintética en VES, las tres modalidades, la identidad de movimientos y la precedencia de evidencia.

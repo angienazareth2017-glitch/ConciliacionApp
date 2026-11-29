@@ -1,6 +1,6 @@
 # Casos sintéticos de aceptación · Banking Intelligence V0.1
 
-**BI-02 · Casos especificados, ejecución pendiente.** El [perfil CSV inicial está aprobado](DECISIONES.md#aprobación-técnica-de-banking-intelligence-v01--29-de-noviembre-de-2026). Los casos BI están descritos con resultados esperados. Su ejecución queda pendiente de implementar el motor. Cada caso se aísla en memoria y usa una sola cuenta bancaria ficticia en VES, con propietario `PERSONA-SIM-A`, empresa nula y cuenta `CTA-SIM-01`. Una prueba negativa presenta un cierre de `PERSONA-SIM-B` al mismo contexto.
+**BI-02 · Especificación de aceptación.** El [perfil CSV inicial está aprobado](DECISIONES.md#aprobación-técnica-de-banking-intelligence-v01--29-de-noviembre-de-2026). Los casos BI están descritos con resultados esperados. La ejecución de BI-03 está documentada en el [informe del piloto](BI_V01_PILOT_REPORT.md#resultados-individuales). Cada caso se aísla en memoria y usa una sola cuenta bancaria ficticia en VES, con propietario `PERSONA-SIM-A`, empresa nula y cuenta `CTA-SIM-01`. Una prueba negativa presenta un cierre de `PERSONA-SIM-B` al mismo contexto.
 
 [Diseño técnico](BI_V01_TECHNICAL_DESIGN.md) · [Contrato](BI_MOVEMENT_CONTRACT.md) · [Taxonomía](BI_CLASSIFICATION_TAXONOMY.md)
 
@@ -63,7 +63,7 @@ AS-999,02,2026-01-17,VES,-42.00,contrapartida,CXC-SIM,9999,no
 
 El saldo de control de **278,00 VES** es una suma firmada de partidas sintéticas, no un cálculo de Cash Flow. M3 conserva 3 partidas sin clasificar por **800,00 VES netos**. M2 conserva 2 partidas sin clasificar por **−200,00 VES netos** y 1 en revisión por **−70,00 VES**. Los subtotales de clasificación suman el conjunto admitido por identidad.
 
-## Pruebas de aceptación del motor futuro
+## Pruebas de aceptación del motor
 
 | Caso | Preparación o acción | Resultado esperado |
 | --- | --- | --- |
