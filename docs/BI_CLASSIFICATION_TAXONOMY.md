@@ -1,10 +1,10 @@
 # Taxonomía de clasificación financiera · V0.1
 
-**Propuesta BI-02 para aprobación.** El catálogo inicial usa cuatro niveles, en este orden: **naturaleza → actividad → categoría → subcategoría**. El código completo identifica una ruta estable dentro de la versión. La naturaleza refleja el sentido en la cuenta según el importe bancario: `ENT` para entrada y `SAL` para salida. Una partida elegible siempre mantiene ese sentido, incluso cuando la categoría queda sin determinar. Las filas de importe cero o inválido se informan como incidencias u omisiones de entrada.
+**BI-02 · Taxonomía y reglas de evidencia aprobadas.** [Registro de aprobación](DECISIONES.md#aprobación-técnica-de-banking-intelligence-v01--29-de-noviembre-de-2026). El catálogo inicial usa cuatro niveles, en este orden: **naturaleza → actividad → categoría → subcategoría**. El código completo identifica una ruta estable dentro de la versión. La naturaleza refleja el sentido en la cuenta según el importe bancario: `ENT` para entrada y `SAL` para salida. Una partida elegible siempre mantiene ese sentido, incluso cuando la categoría queda sin determinar. Las filas de importe cero o inválido se informan como incidencias u omisiones de entrada.
 
 Los ejemplos son sintéticos. El catálogo describe el piloto de clasificación. El criterio de presentación de un futuro módulo Cash Flow se decidirá en su propia etapa.
 
-## Catálogo propuesto
+## Catálogo aprobado para el piloto
 
 | Código | Naturaleza | Actividad | Categoría | Subcategoría |
 | --- | --- | --- | --- | --- |

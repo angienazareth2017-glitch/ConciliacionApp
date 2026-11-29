@@ -1,6 +1,6 @@
 # Casos sintéticos de aceptación · Banking Intelligence V0.1
 
-**BI-02 · Especificación para aprobación.** Los casos BI están descritos con resultados esperados. Su ejecución queda pendiente de implementar el motor. Cada caso se aísla en memoria y usa una sola cuenta bancaria ficticia en VES, con propietario `PERSONA-SIM-A`, empresa nula y cuenta `CTA-SIM-01`. Una prueba negativa presenta un cierre de `PERSONA-SIM-B` al mismo contexto.
+**BI-02 · Casos especificados, ejecución pendiente.** El [perfil CSV inicial está aprobado](DECISIONES.md#aprobación-técnica-de-banking-intelligence-v01--29-de-noviembre-de-2026). Los casos BI están descritos con resultados esperados. Su ejecución queda pendiente de implementar el motor. Cada caso se aísla en memoria y usa una sola cuenta bancaria ficticia en VES, con propietario `PERSONA-SIM-A`, empresa nula y cuenta `CTA-SIM-01`. Una prueba negativa presenta un cierre de `PERSONA-SIM-B` al mismo contexto.
 
 [Diseño técnico](BI_V01_TECHNICAL_DESIGN.md) · [Contrato](BI_MOVEMENT_CONTRACT.md) · [Taxonomía](BI_CLASSIFICATION_TAXONOMY.md)
 

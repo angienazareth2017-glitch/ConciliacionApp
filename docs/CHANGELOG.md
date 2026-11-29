@@ -1,10 +1,10 @@
 # Historial de cambios de TESORIQ PRO
 
-## 29 de noviembre de 2026 · Diseño BI-02 para revisión
+## 29 de noviembre de 2026 · Diseño BI-02 y aprobación técnica
 
 - Documenta el piloto de lectura de una cuenta sintética en VES, las tres modalidades, la identidad de movimientos y la precedencia de evidencia.
 - Añade un contrato, taxonomía de cuatro niveles y 24 casos de aceptación previstos. Registra la evidencia disponible para EST-01 a EST-04.
-- La rama `tesoriq/banking-intelligence-v01` contiene una entrega documental. La implementación se somete a aprobación. [Diseño técnico](BI_V01_TECHNICAL_DESIGN.md)
+- Angie aprueba la política de identidad y deduplicación, el perfil CSV inicial y la taxonomía con sus reglas de evidencia. La implementación queda pendiente. [Registro de aprobación](DECISIONES.md#aprobación-técnica-de-banking-intelligence-v01--29-de-noviembre-de-2026)
 
 ## 28 de noviembre de 2026 · Cierre de estabilización en pruebas
 

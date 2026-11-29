@@ -1,6 +1,6 @@
 # Banking Intelligence V0.1 · Diseño técnico del piloto
 
-**BI-02 · 29 de noviembre de 2026 · Diseño propuesto para aprobación.** Los acuerdos funcionales [BI-001 a BI-014](DECISIONES.md#banking-intelligence) siguen vigentes. El piloto abarca una cuenta bancaria sintética en VES, tres modalidades de lectura, reglas deterministas locales y resultados en memoria. La implementación, la persistencia compartida, la edición de categorías y Cash Flow corresponden a etapas posteriores.
+**BI-02 · 29 de noviembre de 2026.** Angie aprobó la identidad y deduplicación, el perfil CSV inicial y la taxonomía con sus reglas de evidencia. [Registro de aprobación](DECISIONES.md#aprobación-técnica-de-banking-intelligence-v01--29-de-noviembre-de-2026). Los acuerdos funcionales [BI-001 a BI-014](DECISIONES.md#banking-intelligence) siguen vigentes. El piloto abarca una cuenta bancaria sintética en VES, tres modalidades de lectura, reglas deterministas locales y resultados en memoria. La implementación, la persistencia compartida, la edición de categorías y Cash Flow corresponden a etapas posteriores.
 
 La base de la rama `tesoriq/banking-intelligence-v01` es [`d58383f`](https://github.com/angienazareth2017-glitch/ConciliacionApp/commit/d58383f8807088f5016aa454d6c485e65d2573a5), último commit de la rama `tesoriq/estabilizacion-persistencia-contraste` verificado en GitHub. El registro aportado por la usuaria identifica esa rama y `aplicacion.py` para su app existente. El SHA que ejecuta el proceso de Streamlit Cloud carece de verificación independiente en este encargo. UI Premium continúa en su [rama propia](https://github.com/angienazareth2017-glitch/ConciliacionApp/tree/tesoriq/ui-premium-fase-2).
 
@@ -68,13 +68,13 @@ flowchart LR
 
 El futuro motor BI depende de los contratos de entrada, no de Streamlit ni de `conciliar.py`. La regresión del motor de conciliación se ejecuta en paralelo. Si se autoriza una interfaz local, su vista consumirá las salidas del piloto. La navegación productiva queda en el proyecto correspondiente.
 
-## Decisiones pendientes y riesgos
+## Decisiones y riesgos
 
-| Decisión propuesta | Riesgo si se posterga | Aprobación o prueba exigida |
+| Decisión | Riesgo que controla | Estado y verificación |
 | --- | --- | --- |
-| Vincular explícitamente la cuenta sintética al cierre y al lote. Jerarquizar ID nativo, procedencia y candidato ambiguo. | Una referencia repetida podría ocultar un pago real o un lote solapado podría inflar las cifras. | Aprobar el contrato, los perfiles de ID confiable y qué evidencia autoriza confirmar un duplicado. |
-| Aceptar perfiles CSV declarados y escala exacta de dos decimales para VES en el piloto. | Una referencia leída como número o un separador ambiguo puede cambiar el valor interpretado. | Aprobar ejemplos de CSV y signos. Probar valores inválidos y conservar texto original. |
-| Adoptar taxonomía, reglas de precedencia y categorías para comisiones, intereses, traspasos y reversiones. | Una descripción genérica o una cuenta contable errónea puede producir un falso positivo. | Validar la [taxonomía](BI_CLASSIFICATION_TAXONOMY.md) con finanzas y aprobar el tratamiento de contradicciones. |
+| Vincular explícitamente la cuenta sintética al cierre y al lote. Jerarquizar ID nativo, procedencia y candidato ambiguo. | Una referencia repetida podría ocultar un pago real o un lote solapado podría inflar las cifras. | Política aprobada para el piloto. Verificar cargas repetidas, perfiles de ID confiable y ambigüedad. |
+| Aceptar perfiles CSV declarados y escala exacta de dos decimales para VES en el piloto. | Una referencia leída como número o un separador ambiguo puede cambiar el valor interpretado. | Perfil CSV inicial aprobado. Probar signos, valores inválidos y conservación del texto original. |
+| Adoptar taxonomía, reglas de precedencia y categorías para comisiones, intereses, traspasos y reversiones. | Una descripción genérica o una cuenta contable errónea puede producir un falso positivo. | [Taxonomía y reglas de evidencia aprobadas](BI_CLASSIFICATION_TAXONOMY.md). Probar la clasificación y el tratamiento de contradicciones. |
 | Mantener el reprocesamiento temporal y confinarlo a un propietario de prueba. | Trasladar el prototipo a datos de clientes sin identidad ni aislamiento durable expondría operaciones ajenas. | Antes de datos reales o escrituras, aprobar autorización por empresa, recuperabilidad, trazabilidad y repositorio. |
 | Conservar la etapa de prueba de estabilización del roadmap. | La revisión documental o el tema visible pueden confundirse con aceptación operativa. | Registrar evidencia por requisito y entorno. La prueba de nube se hará únicamente con un entorno y alcance autorizados. |
 
@@ -84,4 +84,4 @@ El futuro motor BI depende de los contratos de entrada, no de Streamlit ni de `c
 2. **Identidad.** La recarga exacta conserva los IDs y los conteos. La identidad común demostrable entre modos produce una partida con más de una procedencia. Los pagos legítimos iguales se conservan. Un posible duplicado queda visible y separado de los totales de identidad resuelta.
 3. **Clasificación.** Las reglas producen categorías, fuentes, evidencia y confianza reproducibles. Casos genéricos se mantienen visibles. Las contradicciones tienen dos evidencias trazables. Un enriquecimiento conserva el movimiento original y cualquier categoría confirmada en el fixture.
 4. **Integridad.** Los importes y recuentos coinciden con el oráculo sintético, con controles separados para partidas de identidad no resuelta. Se verifica una regresión C1–C4 y ausencia de dependencias de red o escrituras del piloto. Se valida con fixtures aislados de Streamlit Cloud y Supabase.
-5. **Aprobación.** Angie revisa los cuatro documentos y autoriza la implementación en la rama de trabajo. Los resultados previstos de BI son especificaciones de prueba. Se registrará la ejecución real cuando exista un motor. El [estado de EST-01 a EST-04](PRUEBAS.md#revisión-bi-02--29-de-noviembre-de-2026) se conserva por separado.
+5. **Aprobación.** La política de identidad, el perfil CSV inicial y la taxonomía con sus reglas de evidencia están aprobados. La implementación en la rama de trabajo queda pendiente de autorización. Los resultados previstos de BI son especificaciones de prueba. Se registrará la ejecución real cuando exista un motor. El [estado de EST-01 a EST-04](PRUEBAS.md#revisión-bi-02--29-de-noviembre-de-2026) se conserva por separado.

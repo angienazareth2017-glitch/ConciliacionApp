@@ -1,6 +1,6 @@
 # Contrato de movimientos · Banking Intelligence V0.1
 
-**Propuesta BI-02 para aprobación.** El contrato es lógico. Sus objetos viven en memoria durante el piloto. El [diseño técnico](BI_V01_TECHNICAL_DESIGN.md) y los [casos](BI_TEST_CASES.md) especifican los límites y el resultado verificable.
+**BI-02 · Política de identidad y deduplicación aprobada.** [Registro de aprobación](DECISIONES.md#aprobación-técnica-de-banking-intelligence-v01--29-de-noviembre-de-2026). El contrato es lógico. Sus objetos viven en memoria durante el piloto. El [diseño técnico](BI_V01_TECHNICAL_DESIGN.md) y los [casos](BI_TEST_CASES.md) especifican los límites y el resultado verificable.
 
 ## Alcance y registros de entrada
 
@@ -65,7 +65,7 @@ Ejemplo de proyección sintética. La referencia conserva el cero inicial.
 }
 ```
 
-## Identidad y deduplicación propuestas
+## Política aprobada de identidad y deduplicación
 
 ### Claves y resolución
 
@@ -74,7 +74,7 @@ Ejemplo de proyección sintética. La referencia conserva el cero inicial.
 3. **Correspondencia explícita.** Sin ID confiable del lado legado, una atribución verificable puede unir un ordinal de cierre con una fila bancaria. En el piloto esa correspondencia se suministra como fixture auditado, ligado al propietario, cuenta y versiones de las dos fuentes, con la comparación de campos de control. No se deriva de `B-00001`, del consolidado ni de una coincidencia C1. Si hay conflicto, se conserva la incidencia para revisión.
 4. **Candidaturas.** Fecha, moneda e importe exactos delimitan candidatos entre lotes de la misma cuenta. Referencia y descripción sirven para explicar el candidato. No autorizan la fusión. Dos ocurrencias distintas del mismo archivo sin ID fuerte se conservan aun si son idénticas. Una observación nueva de un lote distinto con candidato no resuelto se mantiene separada y visible. Si varios movimientos del banco ya admitidos coinciden, se muestran todos los candidatos. En el caso de un lote completamente nuevo sin candidatos se admiten las filas válidas como ocurrencias independientes.
 
-Se propone generar IDs locales con UUIDv5 y un espacio fijo para V0.1. Serializar la clave tipada como JSON canónico UTF-8, con claves ordenadas y separadores fijos. La primera clave aceptada del movimiento se usa para emitir su ID y las restantes se guardan como correspondencias. Para la huella del cierre, conservar el orden de cada arreglo. La política propuesta fija orden de ingestión del manifiesto del caso y de las filas. Una vez emitido un ID, vincular evidencia o confirmar una segunda procedencia no lo cambia en esa ejecución. Repetir el mismo manifiesto reproduce IDs, orden de salida y explicaciones. Los IDs provisionales entre sesiones con distintos manifiestos requieren un registro de correspondencias en la futura persistencia. El piloto no promete reconstruir un vínculo que la fuente perdió.
+Generar IDs locales con UUIDv5 y un espacio fijo para V0.1. Serializar la clave tipada como JSON canónico UTF-8, con claves ordenadas y separadores fijos. La primera clave aceptada del movimiento se usa para emitir su ID y las restantes se guardan como correspondencias. Para la huella del cierre, conservar el orden de cada arreglo. La política fija el orden de ingestión del manifiesto del caso y de las filas. Una vez emitido un ID, vincular evidencia o confirmar una segunda procedencia no lo cambia en esa ejecución. Repetir el mismo manifiesto reproduce IDs, orden de salida y explicaciones. Los IDs provisionales entre sesiones con distintos manifiestos requieren un registro de correspondencias en la futura persistencia. El piloto no promete reconstruir un vínculo que la fuente perdió.
 
 ### Controles de salida
 
