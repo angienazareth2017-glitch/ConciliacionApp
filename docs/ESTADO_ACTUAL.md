@@ -1,5 +1,11 @@
 # Diagnóstico técnico y funcional de TESORIQ PRO
 
+## Actualización de estabilización
+
+La rama `tesoriq/cierre-estabilizacion` corrige el indicador «Activo/Inactivo» del panel de usuarios. La suite automatizada local pasó 4 de 4 casos e incluye aislamiento por propietario, roles, revocación y un recorrido completo de conciliación. Las pruebas no se conectaron a Supabase. EST-01, EST-02 y EST-03 siguen pendientes de aceptación en Streamlit Cloud. [Resultados y prueba guiada](PRUEBAS.md#cierre-de-estabilización--28-de-noviembre-de-2026)
+
+Las secciones siguientes conservan el diagnóstico de la línea base `dad62ec`, previo a esa corrección.
+
 ## Resumen ejecutivo para compartir con ChatGPT
 
 TESORIQ PRO tiene una versión de prueba en Python, Streamlit y PostgreSQL administrado en Supabase. La usuaria confirmó acceso en la app de prueba tras crear el administrador y el rol de conexión. La rama de estabilización incorpora el tema visual, la lectura de CSV y el guardado persistente de usuarios y cierres. `main` conserva la versión SQLite. Falta registrar la aceptación de persistencia e independencia de los historiales en el despliegue de prueba tras un reinicio.

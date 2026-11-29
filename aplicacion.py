@@ -1156,7 +1156,7 @@ if menu_proceso == "Usuarios" and st.session_state.get("rol_usuario") == "admin"
     usuarios = operar_bd(listar_usuarios)
     usuarios_df = pd.DataFrame(usuarios)
     if not usuarios_df.empty:
-        usuarios_df["estado"] = usuarios_df["activo"].map({1: "Activo", 0: "Inactivo"})
+        usuarios_df["estado"] = usuarios_df["activo"].map({True: "Activo", False: "Inactivo"})
         st.dataframe(usuarios_df[["id", "username", "nombre", "rol", "estado", "creado_en"]], use_container_width=True, hide_index=True)
         opciones_ids = [int(x) for x in usuarios_df["id"].tolist() if int(x) != int(st.session_state.usuario_id)]
         if opciones_ids:

@@ -1,5 +1,11 @@
 # Historial de cambios de TESORIQ PRO
 
+## 28 de noviembre de 2026 · Cierre de estabilización en pruebas
+
+- El panel Usuarios muestra «Activo» e «Inactivo» para los valores booleanos de PostgreSQL.
+- Se añade una suite local que reproduce el defecto original y comprueba estados, permisos, aislamiento y regresión de conciliación. Resultado antes de la corrección, 3 de 4. Después, 4 de 4.
+- Se publica el procedimiento de aceptación de EST-01 a EST-03. La ejecución en nube queda pendiente. [Evidencia y guía](PRUEBAS.md)
+
 ## 28 de noviembre de 2026 · Plan maestro y documentación
 
 - Se fija `dad62ec` como línea base del diagnóstico de la rama de estabilización.

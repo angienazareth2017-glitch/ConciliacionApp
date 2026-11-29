@@ -1,5 +1,39 @@
 # Evidencia y pruebas de TESORIQ PRO
 
+## Cierre de estabilización · 28 de noviembre de 2026
+
+La rama `tesoriq/cierre-estabilizacion` parte de `c3b5665`. El indicador de usuarios ahora convierte los booleanos `True` y `False` en «Activo» e «Inactivo». La regla de acceso y el estado que se guarda en la base siguen siendo los mismos.
+
+### Resultados automatizados locales
+
+Entorno verificado · Python 3.12.14, Streamlit 1.67.0, Pandas 3.1.1, openpyxl 3.1.5 y Psycopg 3.3.9. Las pruebas usan Streamlit AppTest y las consultas reales de la aplicación sobre un almacén SQLite en memoria. El adaptador convierte los valores de estado en booleanos como los de PostgreSQL. La suite no abre conexiones a Supabase ni a otra base desplegada.
+
+| Caso en `tests/test_estabilizacion.py` | Antes de la corrección | Con la corrección |
+| --- | --- | --- |
+| Indicador Activo/Inactivo con ambos booleanos | Falló. La cuenta activa mostró un valor vacío en lugar de «Activo». | Pasó. Los dos estados se muestran con su etiqueta. |
+| Roles, desactivación y reactivación | Pasó. | Pasó. El usuario normal carece de menú Usuarios. El administrador puede suspender y reactivar otra cuenta. Tras suspenderla, se revoca su sesión en la siguiente interacción y se rechaza un nuevo acceso. |
+| Aislamiento de historiales | Pasó. | Pasó. La segunda cuenta y el administrador carecen de acceso al cierre del propietario en el historial. Las consultas acotadas a la identidad ajena no leen, actualizan ni borran ese cierre. |
+| Importar, conciliar, guardar, reabrir y exportar | Pasó. | Pasó. Aviso de diferencia de saldos por 10 VES, importación CSV y XLSX, un cruce C1 y un pendiente bancario. Ambas cuentas entraron en sesiones nuevas. El propietario reabrió su cierre y el Excel conservó las dos referencias y sus marcas. |
+
+Resultado total · **antes, 3 de 4; después, 4 de 4**. AppTest verificó el contenido de avisos y etiquetas. El contraste en el navegador y la persistencia ante un reinicio de Streamlit Cloud requieren la prueba manual. La comprobación local de acceso por usuario cubre los filtros de la aplicación. El esquema y los permisos efectivos de PostgreSQL en el despliegue quedan fuera de esta ejecución.
+
+Para repetir la suite con la versión de AppTest que admite cargas de archivos, ejecuta desde la raíz del repositorio en un entorno local:
+
+```text
+python -m pip install -r requirements.txt "streamlit==1.67.0"
+python -m unittest discover -s tests -v
+```
+
+### Estado de aceptación en Streamlit Cloud
+
+| Requisito | Evidencia local | Estado en Streamlit Cloud |
+| --- | --- | --- |
+| EST-01 · Persistencia | Dos cuentas accedieron en sesiones nuevas y el propietario recuperó su cierre desde el almacén en memoria. | **Pendiente**. Falta reiniciar la app de prueba y confirmar el acceso de las dos cuentas y el cierre persistente. |
+| EST-02 · Aislamiento y permisos | Pasaron los controles de lectura, edición y eliminación por propietario y los controles de rol y revocación. | **Pendiente**. Falta repetir las comprobaciones con el despliegue de prueba. |
+| EST-03 · Regresión y contraste | Pasaron el flujo CSV/XLSX, la reapertura, la exportación y los estados booleanos. | **Pendiente**. Falta validar la interfaz y el flujo completo en el navegador contra la nueva rama. |
+
+Sigue la [prueba guiada de aceptación](#prueba-guiada-de-aceptación-en-streamlit-cloud). El inicio de sesión reportado anteriormente corresponde a la rama de estabilización previa y es evidencia distinta de esta aceptación.
+
 ## Diagnóstico documental del 28 de noviembre de 2026
 
 Línea base `dad62ec`. Las pruebas se ejecutaron desde el código de la rama de diagnóstico, en Python con Pandas 2.2.3 y openpyxl 3.1.5. Se usaron archivos sintéticos en memoria y llamadas locales a funciones del motor, importación y reporte. No se ejecutaron inicializaciones, migraciones ni escrituras en bases de datos.
@@ -27,12 +61,50 @@ Estas pruebas verifican los casos indicados. El diagnóstico actual no inspeccio
 - Contraste en Chromium · el aviso «No hay conciliaciones recientes» registró 6,70:1 con el nuevo tema. La medición corresponde a ese aviso en el entorno local.
 - Supabase y Streamlit Cloud · Angie mostró la preparación completada, la creación del rol dedicado y luego confirmó el inicio de sesión en TESORIQ. Eso acredita el recorrido reportado de acceso. No se ha recibido evidencia de reinicio, aislamiento o historial persistente en la nube.
 
-## Aceptación pendiente en Streamlit Cloud
+## Prueba guiada de aceptación en Streamlit Cloud
 
-1. Registrar rama, commit y fecha de la prueba. Usar datos sintéticos.
-2. Crear una segunda cuenta ficticia con perfil `usuario`. Desde la cuenta administradora, conciliar un CSV bancario con un XLSX del mayor y guardar un cierre.
-3. Reiniciar la app de prueba. Confirmar que ambas cuentas pueden iniciar sesión y que solo el propietario abre, edita y descarga ese cierre.
-4. Revisar el aviso del dashboard, el estado visible en Usuarios y la revocación de una sesión desactivada. Al comparar saldos de 1.000 VES y 990 VES, esperar una diferencia de 10 VES y una advertencia que permita continuar.
-5. Registrar resultado esperado, resultado observado y evidencia para cada caso. Acreditar reapertura con anotaciones y casos con históricos sin detalle antes de usarlos en informes.
+Realiza este procedimiento desde el navegador cuando Angie autorice usar una app y una base de prueba con datos ficticios. En Streamlit Cloud, comprueba que el despliegue apunta a la rama `tesoriq/cierre-estabilizacion` y a `aplicacion.py`. Si la app instalada sigue la rama anterior, usa un despliegue de prueba para la nueva rama. La prueba requiere una cuenta administradora de TESORIQ y acceso al menú del despliegue para reiniciarlo. Registra la URL de prueba, el commit, la fecha y la hora de inicio. [Configuración de un despliegue de prueba](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 
-Los scripts de prueba automatizada y un flujo de CI quedan en el backlog. El banco de rendimiento versionado queda fuera de esta aceptación y no se ejecutó para 50.000 a 200.000 movimientos.
+### 1. Prepara las dos cuentas y los archivos ficticios
+
+- [ ] Entra como administrador de TESORIQ. En **Usuarios**, crea `est_prueba_a` y `est_prueba_b`, ambos con perfil **usuario**, nombres ficticios y claves privadas de al menos 10 caracteres. Si ya existen, crea otros nombres y anótalos para distinguir esta ejecución. Comprueba que ambos indiquen **Activo**. Mantenlos en ventanas de navegador distintas, por ejemplo una normal y otra privada, al probar sesiones simultáneas.
+- [ ] Para el extracto, abre el Bloc de notas, pega las siguientes tres líneas y guarda como `banco_est.csv`. En **Guardar como**, elige **Todos los archivos** y **UTF-8**.
+
+```csv
+Fecha,Descripcion,Referencia,Monto
+15/11/2026,Cobro ficticio,A001,1000
+15/11/2026,Comision por mantenimiento,A002,-25
+```
+
+- [ ] Para el mayor, crea un libro de Excel. En la primera fila escribe los encabezados de la tabla y en la segunda sus valores. Guarda como `mayor_est.xlsx`.
+
+| Fecha | Descripcion | Referencia | Monto |
+| --- | --- | --- | --- |
+| 15/11/2026 | Cobro ficticio | A001 | 1000 |
+
+### 2. Crea el cierre desde la cuenta A
+
+- [ ] Cierra la sesión administradora e ingresa como **A**. En **Importar**, elige **Extracto Bancario**, sube `banco_est.csv`, asigna **Fecha**, **Descripción**, **Referencia** y **Monto** a sus columnas y selecciona **Columna única (Monto firmado)**. Pulsa **Procesar e Importar al Sistema**. Deben importarse dos filas.
+- [ ] Cambia a **Registro Contable**, sube `mayor_est.xlsx` y repite el mapeo. Debe importarse una fila. Si pruebas saldo inicial, activa la casilla, usa 1.000 VES en banco y 990 VES en mayor y confirma la captura. La advertencia debe mostrar una diferencia de 10 VES y permitir continuar.
+- [ ] Ve a **Conciliación → Ejecutar Conciliación Completa**. Debes obtener **un cruce C1** para A001 y **un pendiente de banco** para A002 por −25 VES, clasificado como **Egreso Bancario - Comisiones y Servicios**. Guarda el resultado desde **Guardar en Historial** con el nombre `EST-PRUEBA-CIERRE-A`. En **Historial**, anota que el cierre se puede abrir.
+- [ ] En otra sesión, inicia como **B** y entra en **Historial**. Debe verse vacío y el menú **Usuarios** debe estar ausente. Guarda o cierra la sesión de trabajo antes del reinicio.
+
+### 3. Reinicia la app y verifica persistencia, permisos e interfaz
+
+- [ ] En el panel de Streamlit Cloud, abre el menú **⋮ → Reboot** de la app de prueba, confirma y espera a que vuelva la pantalla de acceso. Anota la hora. Este paso reinicia la aplicación y puede interrumpir sesiones abiertas. [Cómo reiniciar la app](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/reboot-your-app)
+- [ ] Entra de nuevo como **A**. Abre `EST-PRUEBA-CIERRE-A` desde **Historial**. Descarga el consolidado y verifica que el Excel contiene A001 y A002 con sus marcas. Usa **Retomar / Reabrir** y verifica que el motor vuelve a mostrar el cruce y el pendiente esperados.
+- [ ] Entra como **B** después del reinicio. Debe poder entrar, ver su historial vacío y leer claramente el aviso «No hay conciliaciones recientes». El cierre de A no debe aparecer en los accesos del dashboard ni en Historial. B no debe ver acciones para editar, descargar o eliminar ese cierre.
+- [ ] Abre una sesión de administrador independiente. Comprueba que su propio historial no incluye el cierre de A. En **Usuarios**, selecciona **B** y pulsa **Desactivar cuenta**. El indicador debe cambiar a **Inactivo**. Vuelve a la sesión abierta de B y cambia de sección. La siguiente interacción debe llevar a la pantalla de acceso. Una nueva entrada con la cuenta de B debe rechazarse.
+- [ ] Reactiva **B** desde el panel administrador. Debe volver a aparecer **Activo** y B debe poder ingresar otra vez. Verifica que el cierre de A sigue disponible para A. Comprueba la legibilidad de los avisos, del formulario de acceso y de las dos etiquetas de estado en el navegador.
+
+### 4. Registra el resultado
+
+Marca cada requisito como **Pasó**, **Falló** o **Pendiente**. Guarda solo capturas con nombres ficticios y sin contraseñas, conexiones ni contenido de Secrets.
+
+| Requisito | Evidencia que acredita la aceptación | Resultado observado |
+| --- | --- | --- |
+| EST-01 | A y B entraron después del reinicio. A recuperó el mismo cierre que guardó antes. | Pendiente |
+| EST-02 | B y el administrador no vieron el cierre de A. El rol usuario carece del menú Usuarios. La desactivación revocó la sesión de B y la reactivación restableció su acceso. | Pendiente |
+| EST-03 | CSV y XLSX se importaron con el mapeo indicado. Coincidieron la conciliación, la reapertura, el Excel y el aviso de saldos. Los estados Activo e Inactivo se leyeron correctamente. | Pendiente |
+
+El banco de rendimiento versionado queda fuera de esta aceptación y no se ejecutó para 50.000 a 200.000 movimientos.

@@ -4,8 +4,8 @@ La prioridad indica orden recomendado. La incorporación de estos cambios requie
 
 | Prioridad | Trabajo | Estado | Cierre esperado |
 | --- | --- | --- | --- |
-| P0 | Aceptación del despliegue de prueba | Pendiente | Evidencia de reinicio en Streamlit Cloud, historial persistente y separación entre dos usuarios ficticios. |
-| P0 | Estado visible en Administración de usuarios | Defecto reproducido localmente | Etiquetas «Activo» e «Inactivo» coinciden con el estado efectivo para valores booleanos de PostgreSQL. |
+| P0 | Aceptación del despliegue de prueba | Pendiente en Streamlit Cloud | Ejecutar EST-01, EST-02 y EST-03 según la [guía](PRUEBAS.md#prueba-guiada-de-aceptación-en-streamlit-cloud). |
+| P0 | Estado visible en Administración de usuarios | Corregido y verificado localmente | Verificar las etiquetas «Activo» e «Inactivo» en el navegador de la app de prueba. |
 | P1 | Contrato de movimiento e identidad | Propuesto | Definir cuenta, período, origen, deduplicación y trazabilidad. Aprobar el manejo de cierres incompletos. |
 | P1 | Taxonomía y banco sintético de clasificación | Propuesto | Aprobar categorías, ejemplos, excepciones y métricas de cobertura y exactitud para el piloto. |
 | P1 | Capa de lectura de cierres y movimientos | Propuesto | Seleccionar el origen de datos del piloto y comprobar que la lectura respeta el propietario y conserva los cierres. |
