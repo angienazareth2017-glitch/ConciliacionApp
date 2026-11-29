@@ -34,9 +34,10 @@ from conciliar import (
 )
 from tasas import TablaTasas, TasaNoDisponible
 from interfaz import (
-    PROXIMAMENTE, TASAS, cargar_estilos, render_banner, render_encabezado,
-    render_kpi_card, render_marca, render_navegacion, render_pendientes,
-    render_portada_acceso, render_subnavegacion,
+    PROXIMAMENTE, TASAS, cargar_estilos, render_banner, render_cierre_reciente,
+    render_encabezado, render_indicadores, render_inicio, render_kpi_card,
+    render_marca, render_navegacion, render_pendientes, render_perfil,
+    render_pie_acceso, render_portada_acceso, render_subnavegacion,
 )
 from seguridad import (
     conectar, obtener_usuario, crear_usuario, autenticar, listar_usuarios,
@@ -873,15 +874,17 @@ if st.session_state.get("autenticado"):
 
 if not st.session_state.get("autenticado", False):
     with st.container(key="acceso_tesoriq"):
-        portada, formulario = st.columns([1.2, 1], gap="large", vertical_alignment="center")
+        portada, formulario = st.columns([1.1, 1], gap="medium", vertical_alignment="center")
         with portada:
             render_portada_acceso()
         with formulario:
-            st.markdown("## Acceso seguro a tu espacio financiero")
+            st.markdown("## Acceso a tu espacio financiero")
             with st.form("form_login_tesoriq"):
                 login_usuario = st.text_input("Usuario")
                 login_password = st.text_input("Contraseña", type="password")
-                entrar = st.form_submit_button("Ingresar a TESORIQ", type="primary", width="stretch")
+                entrar = st.form_submit_button(
+                    "Ingresar a TESORIQ", icon=":material/arrow_forward:", type="primary", width="stretch"
+                )
             if entrar:
                 usuario = operar_bd(autenticar, login_usuario, login_password)
                 if usuario:
@@ -895,6 +898,7 @@ if not st.session_state.get("autenticado", False):
                 else:
                     st.error("Usuario o contraseña incorrectos, o cuenta inactiva.")
             st.caption("Cada cuenta dispone de un historial de conciliaciones independiente.")
+        render_pie_acceso()
     st.stop()
 
 if "tabla_tasas" not in st.session_state:
@@ -937,8 +941,7 @@ with st.sidebar:
         )
     render_navegacion(menu_proceso, ir_a_menu)
     with st.container(key="salida_tesoriq"):
-        st.caption(f"Sesión: {nombre_usuario}")
-        st.caption(f"Perfil: {st.session_state.get('rol_usuario', 'usuario').capitalize()}")
+        render_perfil(nombre_usuario, st.session_state.get("rol_usuario", "usuario"))
         if st.button("Cerrar sesión", icon=":material/logout:", width="stretch", type="tertiary"):
             for clave in list(st.session_state.keys()):
                 del st.session_state[clave]
@@ -1085,7 +1088,7 @@ elif menu_proceso in PROXIMAMENTE or menu_proceso == "Estados de cuenta":
     render_banner(menu_proceso, "Próximamente")
 
 elif menu_proceso == "Dashboard":
-    render_banner("Resumen financiero", "Conciliaciones y partidas de tu cuenta.")
+    render_inicio()
     res = st.session_state.resultado_conciliacion
     historial_actual = cargar_historial_disco()
     if res is not None:
@@ -1098,18 +1101,17 @@ elif menu_proceso == "Dashboard":
     banco, mayor = resumen.get("banco_pendiente"), resumen.get("libros_pendiente")
     hay_pendientes = all(type(valor) is int and valor >= 0 for valor in (banco, mayor))
     indicadores = (
-        ("Cierres guardados", len(historial_actual), "Historial de tu cuenta"),
-        ("Pares conciliados", resumen.get("pares_cerrados", "—"), fuente),
-        ("Partidas pendientes", banco + mayor if hay_pendientes else "—", fuente),
-        ("Asientos anulados", resumen.get("libros_anulados", "—"), fuente),
+        ("Cierres guardados", len(historial_actual), "Historial de tu cuenta", "inventory_2", "neutral"),
+        ("Pares conciliados", resumen.get("pares_cerrados", "—"), fuente, "check_circle", "positivo"),
+        ("Partidas pendientes", banco + mayor if hay_pendientes else "—", fuente, "pending_actions", "pendiente"),
+        ("Asientos anulados", resumen.get("libros_anulados", "—"), fuente, "block", "atencion"),
     )
-    for columna, (etiqueta, valor, origen) in zip(st.columns(4), indicadores):
-        with columna:
-            render_kpi_card(etiqueta, valor, origen)
+    render_indicadores(indicadores)
 
-    col_detalle, col_acciones = st.columns([2, 1], gap="medium")
+    with st.container(key="inicio_principal_tesoriq"):
+        col_detalle, col_acciones = st.columns([1.6, 1], gap="medium")
     with col_detalle:
-        with st.container(border=True):
+        with st.container(key="inicio_pendientes_tesoriq"):
             st.subheader("Pendientes por origen")
             if hay_pendientes:
                 st.caption(fuente)
@@ -1123,7 +1125,7 @@ elif menu_proceso == "Dashboard":
                 )
 
     with col_acciones:
-        with st.container(border=True):
+        with st.container(key="inicio_acciones_tesoriq"):
             st.subheader("Acciones rápidas")
             for etiqueta, ruta, icono in (
                 ("Importar extracto o mayor", "Importar", "upload_file"),
@@ -1137,7 +1139,7 @@ elif menu_proceso == "Dashboard":
                     type="primary" if ruta == "Importar" else "secondary",
                 )
 
-    with st.container(border=True):
+    with st.container(key="inicio_historial_tesoriq"):
         titulo_cierres, boton_historial = st.columns([3, 1], vertical_alignment="center")
         titulo_cierres.subheader("Conciliaciones recientes")
         boton_historial.button(
@@ -1147,34 +1149,29 @@ elif menu_proceso == "Dashboard":
         if not historial_actual:
             st.info("No hay conciliaciones recientes.")
         for idx_h, reg_h in enumerate(historial_actual[:5]):
-            etiqueta = xml_escape(str(reg_h.get("etiqueta", "Conciliación")))
-            fecha = xml_escape(str(reg_h.get("fecha_cierre", "Sin fecha")))
-            c_info, c_retomar, c_consolidado = st.columns([3, 1.2, 1.2], vertical_alignment="center")
-            with c_info:
-                st.html(f"<strong>{etiqueta}</strong>")
-                st.caption(
-                    f"{fecha} · {reg_h.get('pares_cerrados', '—')} pares · "
-                    f"Banco: {reg_h.get('banco_pendiente', '—')} · Mayor: {reg_h.get('libros_pendiente', '—')}"
-                )
-            with c_retomar:
-                if st.button(
-                    "Retomar / Editar", icon=":material/restart_alt:",
-                    key=f"dash_retomar_{idx_h}", width="stretch",
-                ):
-                    if retomar_conciliacion_historica(reg_h):
-                        ir_a_menu("Conciliación")
-                    else:
+            with st.container(key=f"inicio_cierre_tesoriq_{idx_h}"):
+                c_info, c_retomar, c_consolidado = st.columns([2.65, 1, 1], vertical_alignment="center")
+                with c_info:
+                    render_cierre_reciente(reg_h)
+                with c_retomar:
+                    if st.button(
+                        "Retomar / Editar", icon=":material/restart_alt:",
+                        key=f"dash_retomar_{idx_h}", width="stretch",
+                    ):
+                        if retomar_conciliacion_historica(reg_h):
+                            ir_a_menu("Conciliación")
+                        else:
+                            st.session_state.historial_seleccionado_idx = idx_h
+                            ir_a_menu("Historial")
+                        st.rerun()
+                with c_consolidado:
+                    if st.button(
+                        "Ver consolidado", icon=":material/description:",
+                        key=f"dash_ver_hist_{idx_h}", width="stretch",
+                    ):
                         st.session_state.historial_seleccionado_idx = idx_h
                         ir_a_menu("Historial")
-                    st.rerun()
-            with c_consolidado:
-                if st.button(
-                    "Ver consolidado", icon=":material/description:",
-                    key=f"dash_ver_hist_{idx_h}", width="stretch",
-                ):
-                    st.session_state.historial_seleccionado_idx = idx_h
-                    ir_a_menu("Historial")
-                    st.rerun()
+                        st.rerun()
 
 elif menu_proceso == "Importar":
     render_banner(

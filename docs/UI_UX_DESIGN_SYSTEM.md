@@ -73,17 +73,41 @@ Se comprobó el foco visible del menú con teclado, el botón secundario al pasa
 
 La regresión local se ejecutó en Python 3.12 y Streamlit 1.67.0 con `python -m unittest discover -s tests -v`. Pasaron cinco pruebas. Cubren acceso y salida, permisos y desactivación, aislamiento, importación CSV y XLSX, conciliación, guardado, reapertura, exportación y navegación. Se probaron además C1–C4 por separado con datos sintéticos. El entorno de pruebas usó un almacén en memoria. Se verificó que las funciones financieras y de persistencia conservan su código, y que el esquema no se modificó.
 
-## Cómo abrir la versión de prueba
+## Entrega 2A · Base y diagnóstico
 
-1. En Streamlit Cloud, selecciona **Create app** y el repositorio `angienazareth2017-glitch/ConciliacionApp`.
-2. En **Branch**, selecciona `tesoriq/rediseno-ui`. En **Main file path**, escribe `aplicacion.py`. Si el selector no lista la rama, escríbela de forma manual.
-3. En **Advanced settings → Secrets**, configura el acceso al PostgreSQL **de pruebas** con el rol dedicado que ya usa TESORIQ. El certificado público ya está en la rama. Usa la configuración de prueba existente desde tu cuenta y guarda los secretos en Streamlit.
-4. Si se autoriza el despliegue de prueba, pulsa **Deploy**. Abre el nuevo enlace e inicia sesión con un usuario de prueba. Confirma **Inicio → Conciliaciones → Importar**, **Reportes**, **Configuración** y **Cerrar sesión**. [Guía de despliegue de Streamlit](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+Rama de revisión `tesoriq/ui-premium-fase-2` a partir de `d58383f8807088f5016aa454d6c485e65d2573a5`, commit verificado de `tesoriq/estabilizacion-persistencia-contraste` antes del trabajo. La app actual de Streamlit Cloud sigue siendo el único entorno desplegado.
 
-La aceptación en Streamlit Cloud se registra con el procedimiento de [PRUEBAS.md](PRUEBAS.md). Esta entrega incluye evidencia local. Los cambios quedan en la rama de rediseño.
+| Pantalla observada | Diagnóstico | Decisión de 2A |
+| --- | --- | --- |
+| Acceso | El formulario se veía pequeño como segundo elemento. El trébol antiguo dominaba la portada. | Dos columnas equilibradas, formulario nativo con etiquetas más legibles, logotipo oficial, fondo con degradado sutil y pie de marca. |
+| Menú y encabezado | Iconos y texto pequeños. Cada destino futuro tenía su propia etiqueta. Perfil y salida se confundían con el resto de los enlaces. | Agrupar destinos operativos y futuros, ampliar los controles, mostrar un destino activo y dar un área propia al perfil y a Cerrar sesión. |
+| Inicio | Los bordes competían con los datos y todas las cifras usaban el mismo color. Las acciones de los cierres tenían escasa separación. | Usar superficies diferenciadas, cifras grandes y tonos con etiquetas. Dar una fila a cada cierre y conservar sus acciones. |
+| Importación y Conciliación | Formularios largos con divisiones y emojis, y acciones de ejecución, exportación y asistente con poca separación. | El asistente de carga, los resultados y la organización de acciones quedan en 2B. |
+| Historial y Usuarios | Tablas y textos densos. Las acciones principales y destructivas comparten el mismo bloque. | La revisión específica de tablas, estados, perfiles y acciones queda en 2C. |
 
-## Límites y siguiente entrega
+Se usaron las capturas de la app como referencia visual. Las evidencias comparativas usan cuentas y cierres ficticios.
 
-Streamlit mantiene su barra superior, menú de la app, comportamiento de la barra lateral en móvil y parte de la interacción de tablas. Los estilos propios se acotan a contenedores con clave. Algunos ajustes dependen del DOM generado por Streamlit y conviene revisarlos al cambiar de versión. La tabla usa un lienzo y su legibilidad se revisó también visualmente.
+### Marca, componentes y accesibilidad
 
-Para la siguiente entrega, conviene extender la misma jerarquía a **Importar, Conciliación y Reportes**. Priorizar un recorrido guiado para el mapeo de columnas, la revisión de partidas y el historial. Usar evidencia sintética en escritorio y móvil para comprobar que los cambios reduzcan los pasos sin alterar el cálculo.
+- El SVG de la primera fase representa un trébol distinto al del archivo aprobado «Logo moderno TESORIQ con trébol verde.png». La rama incorpora una versión web del archivo aprobado en `static/tesoriq-logo-oficial.jpg`, con la misma composición y una resolución adecuada al tamaño en pantalla. El CSS encuadra el logotipo en una superficie clara para conservar su contraste y sitúa la edición **PRO** junto a él.
+- Se conservan verde bosque, esmeralda, menta, carbón y blanco suave. Las superficies propias, el verde de botón, el borde de controles, los colores de estados y el foco viven en `assets/tesoriq.css`. El esquema nativo y la carga local de Manrope e Inter siguen en `.streamlit/config.toml`. Los iconos de los nuevos componentes usan Material Symbols Rounded, la misma familia que los controles de Streamlit.
+- Las acciones primarias tienen relleno, las secundarias borde y las de navegación sin seleccionar se muestran como botones discretos. El dashboard permite revisar y retomar cierres. La acción destructiva sigue dentro del Historial y su tratamiento visual se reserva para 2C. Los textos y etiquetas identifican los estados independientemente del color.
+- La cuadrícula de indicadores responde al ancho disponible. En pantallas angostas, el acceso, los paneles de Inicio y las acciones de cada cierre se apilan. Streamlit sigue gestionando la apertura y cierre de la barra lateral.
+- El desglose usa la misma base para los dos orígenes, **pendientes de banco más pendientes de mayor** del mismo resultado. Se muestran los recuentos absolutos. Con total cero aparece un mensaje y, si falta el dato, se conserva el estado vacío. Las cuatro cifras principales mantienen sus fuentes originales.
+
+### Actualización en la aplicación actual
+
+1. Revisa el commit de la rama `tesoriq/ui-premium-fase-2` y las capturas con datos sintéticos. La aceptación en Streamlit Cloud queda pendiente de aprobación.
+2. Con la autorización expresa de Angie, comprueba que la rama `tesoriq/estabilizacion-persistencia-contraste` aún apunta a `d58383f`. Usa ese commit como punto de retorno. El código desplegado previamente también está en [la rama de respaldo](https://github.com/angienazareth2017-glitch/ConciliacionApp/tree/tesoriq/respaldo-ui-d58383f).
+3. Si la rama sigue en esa base, avánzala al commit de 2A mediante una actualización normal de Git. Si avanzó, repite la comparación y las pruebas antes de integrar. La app existente conserva su URL, archivo de entrada y configuración de acceso a PostgreSQL. [Actualización de Streamlit desde el repositorio](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/edit-your-app).
+4. Abre la URL habitual y valida acceso, logo, Inicio, una conciliación histórica y Cerrar sesión. Si se necesitan datos de prueba, usa una cuenta y un cierre sintéticos. Registra el resultado en [PRUEBAS.md](PRUEBAS.md).
+
+### Restauración
+
+Si 2A causa una regresión, confirma qué commit está desplegado y solicita autorización para revertir esa integración. Si se incorporó como un solo commit, crea un commit de reversión de ese cambio sobre la rama activa, revísalo y publícalo en la misma rama. Si hay cambios posteriores, verifica el contenido de la reversión y conserva los cambios posteriores compatibles. Después, comprueba desde la misma URL el tema anterior, el acceso y el historial. La recuperación de la interfaz restaura código. PostgreSQL se gestiona por separado.
+
+### Límites y siguientes entregas
+
+Se conservan la barra superior y los controles nativos de Streamlit. El ajuste responsivo de las columnas, el formulario y el foco depende de algunos selectores del DOM de Streamlit. Los selectores y el aspecto visual deben revisarse al actualizar la dependencia. La validación cubre Chromium local y no sustituye la aceptación en la app desplegada o en navegadores móviles físicos.
+
+La entrega **2B** abarcará Importación y Conciliaciones. La **2C** abarcará Historial, Reportes y Administración de usuarios. Ambas conservan el orden aprobado y quedan pendientes de ejecución.

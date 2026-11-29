@@ -1,5 +1,11 @@
 # Historial de cambios de TESORIQ PRO
 
+## 29 de noviembre de 2026 · Interfaz premium 2A en revisión
+
+- Aplica el logo oficial y mejora el acceso, el menú lateral y el dashboard. Agrupa los destinos futuros y conserva los accesos existentes de conciliaciones.
+- Mejora la jerarquía visual de cifras, acciones y cierres recientes. La comparación de pendientes usa el total de las partidas de los dos orígenes del mismo cierre.
+- Se publica en una rama separada para revisión. La aceptación y la incorporación a la rama desplegada están pendientes. [Sistema visual](UI_UX_DESIGN_SYSTEM.md#entrega-2a--base-y-diagnóstico)
+
 ## 28 de noviembre de 2026 · Cierre de estabilización en pruebas
 
 - El panel Usuarios muestra «Activo» e «Inactivo» para los valores booleanos de PostgreSQL.

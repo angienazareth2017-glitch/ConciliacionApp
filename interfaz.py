@@ -1,5 +1,4 @@
 """Componentes visuales de TESORIQ PRO."""
-from base64 import b64encode
 from html import escape
 from pathlib import Path
 
@@ -7,8 +6,8 @@ import streamlit as st
 
 _ASSETS = Path(__file__).parent / "assets"
 _ESTILOS = _ASSETS / "tesoriq.css"
-_LOGO = b64encode((_ASSETS / "tesoriq-logo.svg").read_bytes()).decode("ascii")
-_IMAGEN_MARCA = f'<img src="data:image/svg+xml;base64,{_LOGO}" alt="">'
+_LOGO = "app/static/tesoriq-logo-oficial.jpg"
+_MARCA = f'<span class="tesoriq-logo"><img src="{_LOGO}" alt="TESORIQ"></span>'
 
 PROXIMAMENTE = ("Inteligencia bancaria", "Flujo de efectivo", "Tesorería", "Gastos bancarios", "Proyecciones", "Auditoría")
 CONCILIACIONES = ("Importar", "Conciliación", "Reglas", "Partidas pendientes")
@@ -34,20 +33,34 @@ def cargar_estilos() -> None:
 
 def render_marca() -> None:
     st.html(
-        f'<div class="tesoriq-marca">{_IMAGEN_MARCA}'
-        '<div><span class="tesoriq-wordmark">TESORIQ <b>PRO</b></span>'
-        '<span class="tesoriq-posicion">Financial Intelligence Platform</span></div></div>'
+        f'<div class="tesoriq-marca">{_MARCA}'
+        '<span class="tesoriq-edicion">PRO</span>'
+        '<small>Financial Intelligence Platform</small></div>'
     )
 
 
 def render_portada_acceso() -> None:
     st.html(
-        f'<section class="tesoriq-portada">{_IMAGEN_MARCA}'
+        '<section class="tesoriq-portada">'
+        f'<div class="tesoriq-firma">{_MARCA}<span class="tesoriq-edicion">PRO</span></div>'
         '<div class="tesoriq-portada-texto">'
-        '<span class="tesoriq-wordmark">TESORIQ <b>PRO</b></span>'
-        '<span class="tesoriq-posicion">Financial Intelligence Platform</span>'
+        '<p>Financial Intelligence Platform</p>'
         '<h1>Tus finanzas.<br><em>Más inteligentes.</em></h1>'
         '</div></section>'
+    )
+
+
+def render_pie_acceso() -> None:
+    st.html('<footer class="tesoriq-pie">TESORIQ PRO</footer>')
+
+
+def render_perfil(nombre: str, rol: str) -> None:
+    iniciales = "".join(palabra[0] for palabra in nombre.split()[:2]).upper() or "T"
+    perfil = "Administrador" if rol == "admin" else "Usuario"
+    st.html(
+        '<div class="tesoriq-perfil">'
+        f'<span class="tesoriq-avatar" aria-hidden="true">{escape(iniciales)}</span>'
+        f'<div><strong>{escape(nombre)}</strong><small>{perfil}</small></div></div>'
     )
 
 
@@ -62,17 +75,21 @@ def seccion_activa(destino: str) -> str:
 def render_navegacion(destino: str, cambiar) -> None:
     activa = seccion_activa(destino)
     with st.container(key="navegacion_tesoriq"):
-        for indice, (seccion, ruta, icono) in enumerate(_NAVEGACION):
-            etiqueta = f"{seccion} *Próximamente*" if seccion in PROXIMAMENTE else seccion
-            st.button(
-                etiqueta,
-                icon=f":material/{icono}:",
-                key=f"nav_tesoriq_{indice}",
-                type="primary" if activa == seccion else "tertiary",
-                width="stretch",
-                on_click=cambiar,
-                args=(ruta,),
-            )
+        for futuros, titulo in ((False, "Módulos"), (True, "Próximamente")):
+            clave = "nav_futura_tesoriq" if futuros else "nav_activa_tesoriq"
+            with st.container(key=clave):
+                st.html(f'<h2 class="tesoriq-grupo-nav">{titulo}</h2>')
+                for indice, (seccion, ruta, icono) in enumerate(_NAVEGACION):
+                    if (seccion in PROXIMAMENTE) == futuros:
+                        st.button(
+                            seccion,
+                            icon=f":material/{icono}:",
+                            key=f"nav_tesoriq_{indice}",
+                            type="primary" if activa == seccion else "tertiary",
+                            width="stretch",
+                            on_click=cambiar,
+                            args=(ruta,),
+                        )
 
 
 def render_encabezado(destino: str, nombre: str) -> None:
@@ -121,14 +138,57 @@ def render_kpi_card(etiqueta: str, valor: object, origen: str | None = None) -> 
     )
 
 
+def render_inicio() -> None:
+    st.html(
+        '<section class="tesoriq-inicio">'
+        '<h1>Resumen financiero</h1>'
+        '<p>Consulta tus conciliaciones y revisa las partidas por conciliar.</p></section>'
+    )
+
+
+def _formatear_conteo(valor: object) -> str:
+    return f"{valor:,}".replace(",", ".") if type(valor) is int else str(valor)
+
+
+def render_indicadores(indicadores: tuple[tuple[str, object, str, str, str], ...]) -> None:
+    tarjetas = []
+    for etiqueta, valor, origen, icono, tono in indicadores:
+        cifra = _formatear_conteo(valor)
+        clase = tono if type(valor) is int and valor > 0 else "neutral"
+        tarjetas.append(
+            f'<div class="tesoriq-indicador tesoriq-indicador--{clase}">'
+            f'<dt><span class="tesoriq-icono" aria-hidden="true">{icono}</span>{escape(etiqueta)}</dt>'
+            f'<dd><strong>{escape(cifra)}</strong><small>{escape(origen)}</small></dd></div>'
+        )
+    st.html(f'<dl class="tesoriq-indicadores" aria-label="Indicadores de conciliación">{"".join(tarjetas)}</dl>')
+
+
+def render_cierre_reciente(registro: dict) -> None:
+    etiqueta = escape(str(registro.get("etiqueta", "Conciliación")))
+    fecha = escape(str(registro.get("fecha_cierre", "Sin fecha")))
+    datos = " · ".join(
+        f'{nombre}: {escape(_formatear_conteo(registro.get(campo, "—")))}'
+        for nombre, campo in (("Pares", "pares_cerrados"), ("Banco", "banco_pendiente"), ("Mayor", "libros_pendiente"))
+    )
+    st.html(
+        '<div class="tesoriq-cierre">'
+        '<span class="tesoriq-icono" aria-hidden="true">description</span>'
+        f'<div><strong>{etiqueta}</strong><small>{fecha}</small><small>{datos}</small></div></div>'
+    )
+
+
 def render_pendientes(banco: int, mayor: int) -> None:
-    maximo = max(banco, mayor, 1)
+    total = banco + mayor
+    if not total:
+        st.caption("Sin partidas pendientes en esta conciliación.")
+        return
     filas = []
     for nombre, valor in (("Banco", banco), ("Mayor contable", mayor)):
-        porcentaje = 100 * valor / maximo
+        porcentaje = 100 * valor / total
+        cantidad = _formatear_conteo(valor)
         filas.append(
             '<div class="tesoriq-barra">'
-            f'<div><span>{nombre}</span><strong>{valor}</strong></div>'
+            f'<div><span>{nombre}</span><strong>{cantidad}</strong></div>'
             f'<div class="tesoriq-pista" aria-hidden="true"><div style="width:{porcentaje:.1f}%"></div></div>'
             '</div>'
         )

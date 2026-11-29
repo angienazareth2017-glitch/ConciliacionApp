@@ -1,5 +1,20 @@
 # Evidencia y pruebas de TESORIQ PRO
 
+## Entrega 2A · 29 de noviembre de 2026
+
+Versión de revisión `tesoriq/ui-premium-fase-2`, basada en `d58383f`. Las pruebas usaron Python 3.12, Streamlit 1.67.0, Chromium 158 y un almacén SQLite en memoria. Las cuentas, los movimientos y los cierres fueron sintéticos.
+
+| Comprobación | Resultado local |
+| --- | --- |
+| Regresión con AppTest | **6 de 6**. Incluye acceso y salida, estado de usuarios, permisos, revocación, aislamiento, navegación, mapeo CSV y XLSX, verificación de saldos, conciliación, guardado, reapertura y exportación. |
+| Dashboard | Se comprobó que las métricas y cierres pertenecen a la cuenta autenticada. Con 12 pendientes de banco y 6 de mayor, las barras ocuparon el 66,7 % y el 33,3 % de la misma escala. Se comprobaron el resultado sin pendientes y la cuenta sin historial. Las acciones de Inicio abrieron un consolidado y retomaron un cierre. |
+| Motor y seguridad | **4 de 4** casos sintéticos del motor, uno por regla C1–C4. Se comparó el código con la base y se verificó que los archivos del motor, tasas, seguridad y esquema son idénticos. También se comparó la estructura del flujo de autenticación y de 19 funciones de `aplicacion.py`. |
+| Navegador al 100 % | Chromium a 1440×960, 1280×900, 768×1024, 390×844 y 320×810. Se comprobaron acceso e Inicio sin desbordamiento horizontal. A 390 px se abrió el menú lateral. En escritorio se comprobó el foco por teclado, la carga del logo y las fuentes Inter, Manrope y Material Symbols Rounded. |
+| Contraste de texto medido | Etiquetas de acceso **13,92:1**, botón de entrada **5,58:1**, error de credenciales **6,38:1**, texto de apoyo de indicadores **8,85:1** y navegación futura **9,43:1**. Se calcularon sobre los colores renderizados de esos elementos. [Criterio WCAG](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) |
+| Streamlit Cloud y PostgreSQL | Pendiente la aceptación de 2A. La revisión local utilizó datos de prueba en memoria. |
+
+Las capturas comparativas de Acceso e Inicio usan las mismas cuentas, registros y resolución en ambas versiones. Se entregan también vistas de acceso, Inicio y menú a 390 px. El procedimiento para actualizar y restaurar la app está en [UI_UX_DESIGN_SYSTEM.md](UI_UX_DESIGN_SYSTEM.md).
+
 ## Cierre de estabilización · 28 de noviembre de 2026
 
 La rama `tesoriq/cierre-estabilizacion` parte de `c3b5665`. El indicador de usuarios ahora convierte los booleanos `True` y `False` en «Activo» e «Inactivo». La regla de acceso y el estado que se guarda en la base siguen siendo los mismos.

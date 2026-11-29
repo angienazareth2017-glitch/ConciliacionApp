@@ -1,5 +1,9 @@
 # Diagnóstico técnico y funcional de TESORIQ PRO
 
+## Avance de interfaz · Entrega 2A
+
+La rama de revisión `tesoriq/ui-premium-fase-2` parte de `d58383f` y actualiza la marca, el acceso, el menú lateral y el inicio. La nueva interfaz mantiene los indicadores del resultado o del último cierre de la cuenta. La versión de 2A se verifica en local con datos sintéticos. Su aceptación en Streamlit Cloud sigue pendiente. [Sistema visual](UI_UX_DESIGN_SYSTEM.md#entrega-2a--base-y-diagnóstico) · [Evidencia](PRUEBAS.md#entrega-2a--29-de-noviembre-de-2026)
+
 ## Actualización de estabilización
 
 La rama `tesoriq/cierre-estabilizacion` corrige el indicador «Activo/Inactivo» del panel de usuarios. La suite automatizada local pasó 4 de 4 casos e incluye aislamiento por propietario, roles, revocación y un recorrido completo de conciliación. Las pruebas no se conectaron a Supabase. EST-01, EST-02 y EST-03 siguen pendientes de aceptación en Streamlit Cloud. [Resultados y prueba guiada](PRUEBAS.md#cierre-de-estabilización--28-de-noviembre-de-2026)

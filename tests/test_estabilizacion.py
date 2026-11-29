@@ -180,6 +180,34 @@ class EstabilizacionTest(unittest.TestCase):
         self.boton(app.sidebar, "Cerrar sesión").click().run()
         self.assertEqual(app.text_input[0].label, "Usuario")
 
+    def test_inicio_conserva_origen_de_las_cifras_y_comparte_la_escala(self):
+        registros = (
+            ("persona_a", 12, 6),
+            ("persona_b", 0, 0),
+        )
+        with self.bd.conectar(None) as conn:
+            for usuario, banco, mayor in registros:
+                seguridad.guardar_historial(conn, self.ids[usuario], {
+                    "id_cierre": "sintetico",
+                    "etiqueta": f"Cierre de {usuario}",
+                    "pares_cerrados": 0,
+                    "banco_pendiente": banco,
+                    "libros_pendiente": mayor,
+                    "libros_anulados": 0,
+                })
+        app = self.ingresar("persona_a")
+        html = " ".join(elemento.proto.body for elemento in app.get("html"))
+        self.assertIn("Último cierre guardado", html)
+        self.assertIn("Cierre de persona_a", html)
+        self.assertNotIn("Cierre de persona_b", html)
+        self.assertIn('width:66.7%', html)
+        self.assertIn('width:33.3%', html)
+        sin_pendientes = self.ingresar("persona_b")
+        self.assertTrue(any("Sin partidas pendientes" in aviso.value for aviso in sin_pendientes.caption))
+        self.assertFalse(any(
+            'class="tesoriq-pista"' in elemento.proto.body for elemento in sin_pendientes.get("html")
+        ))
+
     def test_importar_conciliar_guardar_y_reabrir_en_sesion_nueva(self):
         app = self.abrir(self.ingresar("persona_a"), "Importar")
         app.checkbox(key="verificar_saldos_iniciales").set_value(True).run()
@@ -228,7 +256,8 @@ class EstabilizacionTest(unittest.TestCase):
         self.ingresar("persona_b")
         nueva = self.ingresar("persona_a")
         with patch.object(st, "download_button", wraps=st.download_button) as descarga:
-            self.abrir(nueva, "Historial")
+            nueva.button(key="dash_ver_hist_0").click().run()
+        self.assertFalse(nueva.exception)
         archivo = next(
             llamada.kwargs["data"] for llamada in descarga.call_args_list
             if "Descargar este Consolidado" in llamada.kwargs["label"]
@@ -244,6 +273,7 @@ class EstabilizacionTest(unittest.TestCase):
             )
         finally:
             exportacion.close()
-        self.boton(nueva, "Retomar / Reabrir").click().run()
+        self.abrir(nueva, "Dashboard")
+        nueva.button(key="dash_retomar_0").click().run()
         self.assertFalse(nueva.exception)
         self.assertEqual(nueva.session_state["resultado_conciliacion"].resumen()["cerrados_C1"], 1)
