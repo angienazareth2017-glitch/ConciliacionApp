@@ -1,5 +1,20 @@
 # Evidencia y pruebas de TESORIQ PRO
 
+## Revisión BI-02 · 29 de noviembre de 2026
+
+La rama que figura en el registro de Streamlit Cloud es `tesoriq/estabilizacion-persistencia-contraste`, con entrada `aplicacion.py`. GitHub mostró `d58383f` como último commit. La captura de Inicio y las vistas aportadas por Angie evidencian acceso, navegación, tema oscuro y visualización de un consolidado histórico existente. Ese recorrido parcial no identifica el SHA servido por el proceso, ni demuestra un reinicio controlado o una regresión completa.
+
+| Requisito | Evidencia revisada | Estado de aceptación |
+| --- | --- | --- |
+| EST-01 · Persistencia | Se documentaron pruebas locales de persistencia y se observa un cierre existente en la app. | **Pendiente en nube.** Falta mostrar el mismo cierre sintético y el acceso de las dos cuentas después de un reinicio controlado. |
+| EST-02 · Aislamiento y roles | La suite local comprueba filtros de lectura, edición y borrado por propietario, acceso al panel por rol y revocación. | **Pendiente en nube.** No consta el recorrido acreditado con las cuentas ficticias A, B y administrador ni la revocación. |
+| EST-03 · Regresión y contraste | La suite local comprueba importación CSV/XLSX, aviso de saldos, guardado, reapertura, exportación y estados booleanos. Las capturas muestran funcionamiento parcial del acceso, navegación y consulta del consolidado. | **Parcial en nube.** Falta ejecutar y registrar el recorrido completo con archivos sintéticos, Excel y ambos estados. |
+| EST-04 · Línea base recuperable | La rama y el commit de referencia están registrados. Hay [respaldo del código](https://github.com/angienazareth2017-glitch/ConciliacionApp/tree/tesoriq/respaldo-ui-d58383f) y [reversión visual preparada](https://github.com/angienazareth2017-glitch/ConciliacionApp/tree/tesoriq/restauracion-ui). | **Parcial.** Falta inventario efectivo de dependencias del entorno desplegado, evidencia de una copia de datos y restauración acreditada en un entorno autorizado. La preparación del retorno de interfaz se refiere al código. |
+
+Se repitió `python -m unittest discover -s tests -v` en la base `d58383f` con Python 3.12 y Streamlit 1.67.0. Pasaron **5 de 5** pruebas locales con datos sintéticos y SQLite en memoria como doble de pruebas. Los cuatro casos unitarios sintéticos de las reglas C1–C4 también se ejecutaron localmente. Esta revisión no ejecutó pruebas en Streamlit Cloud, ni se conectó a PostgreSQL desplegado, ni reinició o restauró un entorno. La [guía histórica](#prueba-guiada-de-aceptación-en-streamlit-cloud) se conserva como referencia de evidencias a obtener, sujeta al alcance que se autorice para el entorno actual.
+
+Para BI-02 se verificaron la aritmética del oráculo sintético y la coherencia de referencias de categorías y reglas. Los 24 [casos BI](BI_TEST_CASES.md) son especificaciones. La ejecución de esos casos queda pendiente de implementar el motor.
+
 ## Cierre de estabilización · 28 de noviembre de 2026
 
 La rama `tesoriq/cierre-estabilizacion` parte de `c3b5665`. El indicador de usuarios ahora convierte los booleanos `True` y `False` en «Activo» e «Inactivo». La regla de acceso y el estado que se guarda en la base siguen siendo los mismos.

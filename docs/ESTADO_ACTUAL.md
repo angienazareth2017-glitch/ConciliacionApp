@@ -1,5 +1,9 @@
 # Diagnóstico técnico y funcional de TESORIQ PRO
 
+## Banking Intelligence · Diseño técnico BI-02
+
+El primer piloto ya tiene una propuesta de [diseño técnico](BI_V01_TECHNICAL_DESIGN.md), [contrato](BI_MOVEMENT_CONTRACT.md), [taxonomía](BI_CLASSIFICATION_TAXONOMY.md) y [casos sintéticos](BI_TEST_CASES.md). La propuesta se revisa en `tesoriq/banking-intelligence-v01`, derivada de la rama desplegada en `d58383f`. La implementación espera aprobación. El [estado de estabilización](PRUEBAS.md#revisión-bi-02--29-de-noviembre-de-2026) diferencia la evidencia local y la evidencia parcial de la app existente.
+
 ## Actualización de estabilización
 
 La rama `tesoriq/cierre-estabilizacion` corrige el indicador «Activo/Inactivo» del panel de usuarios. La suite automatizada local pasó 4 de 4 casos e incluye aislamiento por propietario, roles, revocación y un recorrido completo de conciliación. Las pruebas no se conectaron a Supabase. EST-01, EST-02 y EST-03 siguen pendientes de aceptación en Streamlit Cloud. [Resultados y prueba guiada](PRUEBAS.md#cierre-de-estabilización--28-de-noviembre-de-2026)
