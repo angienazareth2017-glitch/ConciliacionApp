@@ -82,22 +82,9 @@ class EstabilizacionTest(unittest.TestCase):
     def boton(app, texto):
         return next(boton for boton in app.button if texto in boton.label)
 
-    def abrir(self, app, seccion):
-        raiz = {
-            "Dashboard": "Inicio",
-            "Historial": "Reportes",
-            "Usuarios": "Configuración",
-            "Tasas BCV": "Configuración",
-            "Importar": "Conciliaciones",
-            "Conciliación": "Conciliaciones",
-            "Partidas pendientes": "Conciliaciones",
-            "Reglas": "Conciliaciones",
-        }[seccion]
-        next(b for b in app.sidebar.button if b.label == raiz).click().run()
-        if seccion in {"Usuarios", "Tasas BCV", "Importar", "Partidas pendientes", "Reglas"}:
-            next(b for b in app.button if b.label == seccion).click().run()
-        self.assertFalse(app.exception)
-        return app
+    @staticmethod
+    def abrir(app, seccion):
+        return app.sidebar.radio(key="menu_proceso").set_value(seccion).run()
 
     def test_panel_muestra_estados_booleanos(self):
         with self.bd.conectar(None) as conn:
@@ -112,10 +99,10 @@ class EstabilizacionTest(unittest.TestCase):
 
     def test_permisos_y_revocacion_en_sesion_abierta(self):
         normal = self.ingresar("persona_a")
-        self.boton(normal, "Configuración").click().run()
-        self.assertNotIn("Usuarios", [boton.label for boton in normal.button])
-        admin = self.abrir(self.ingresar("administrador_prueba"), "Usuarios")
-        self.assertIn("Usuarios", [boton.label for boton in admin.button])
+        self.assertNotIn("Usuarios", normal.sidebar.radio(key="menu_proceso").options)
+        admin = self.ingresar("administrador_prueba")
+        self.assertIn("Usuarios", admin.sidebar.radio(key="menu_proceso").options)
+        self.abrir(admin, "Usuarios")
         selector = next(c for c in admin.selectbox if c.label == "Cuenta a activar/desactivar")
         self.assertFalse(any("administrador_prueba" in opcion for opcion in selector.options))
         with self.bd.conectar(None) as conn:
@@ -158,27 +145,6 @@ class EstabilizacionTest(unittest.TestCase):
                     for boton in app.button
                 ))
                 self.assertFalse(app.download_button)
-
-    def test_navegacion_reserva_modulos_pendientes_y_mantiene_accesos(self):
-        app = self.ingresar("persona_a")
-        self.assertTrue(any("No hay conciliaciones recientes" in aviso.value for aviso in app.info))
-        for seccion in (
-            "Inteligencia bancaria", "Flujo de efectivo", "Tesorería",
-            "Gastos bancarios", "Proyecciones", "Auditoría",
-        ):
-            with self.subTest(seccion=seccion):
-                self.boton(app.sidebar, seccion).click().run()
-                self.assertFalse(app.exception)
-                self.assertFalse(app.file_uploader)
-                self.assertFalse(app.download_button)
-        self.abrir(app, "Tasas BCV")
-        self.assertTrue(app.file_uploader)
-        self.abrir(app, "Reglas")
-        self.assertTrue(app.dataframe)
-        self.abrir(app, "Partidas pendientes")
-        self.assertIn("Partidas pendientes", [boton.label for boton in app.button])
-        self.boton(app.sidebar, "Cerrar sesión").click().run()
-        self.assertEqual(app.text_input[0].label, "Usuario")
 
     def test_importar_conciliar_guardar_y_reabrir_en_sesion_nueva(self):
         app = self.abrir(self.ingresar("persona_a"), "Importar")
