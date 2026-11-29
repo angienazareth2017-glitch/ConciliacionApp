@@ -1,13 +1,30 @@
+[server]
+enableStaticServing = true
+
 [theme]
-base = "light"
+base = "dark"
 primaryColor = "#238458"
-backgroundColor = "#F4F6F4"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#171A18"
-linkColor = "#10251D"
-font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-headingFont = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+backgroundColor = "#171A18"
+secondaryBackgroundColor = "#222A25"
+textColor = "#F4F6F4"
+linkColor = "#8CE0B5"
+borderColor = "#5A7064"
+dataframeHeaderBackgroundColor = "#25352C"
+showWidgetBorder = true
+font = "Inter"
+headingFont = "Manrope"
 
 [theme.sidebar]
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F4F6F4"
+backgroundColor = "#10251D"
+secondaryBackgroundColor = "#1D382C"
+borderColor = "#5A7064"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter.woff2"
+weight = "100 900"
+
+[[theme.fontFaces]]
+family = "Manrope"
+url = "app/static/fonts/manrope.woff2"
+weight = "200 800"

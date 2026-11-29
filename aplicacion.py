@@ -33,6 +33,11 @@ from conciliar import (
     conciliar,
 )
 from tasas import TablaTasas, TasaNoDisponible
+from interfaz import (
+    PROXIMAMENTE, TASAS, cargar_estilos, render_banner, render_encabezado,
+    render_kpi_card, render_marca, render_navegacion, render_pendientes,
+    render_portada_acceso, render_subnavegacion,
+)
 from seguridad import (
     conectar, obtener_usuario, crear_usuario, autenticar, listar_usuarios,
     cambiar_estado_usuario, guardar_historial, cargar_historial, eliminar_historial,
@@ -49,9 +54,10 @@ except ImportError:
 # 1. CONFIGURACIÓN INICIAL DE LA PÁGINA Y PERSISTENCIA COMPLETA
 # =============================================================================
 st.set_page_config(
-    page_title="TESORIQ | Inteligencia Financiera",
+    page_title="TESORIQ PRO | Inteligencia financiera",
     page_icon="📊",
     layout="wide",
+    initial_sidebar_state="auto",
 )
 
 def operar_bd(operacion, *args):
@@ -104,12 +110,7 @@ def deserializar_movimiento(d: dict) -> Movimiento:
 
 
 def ir_a_menu(destino: str) -> None:
-    """Cambia de pestaña de forma segura (tanto en callbacks on_click como antes de st.rerun)."""
-    st.session_state._nav_pending = {
-        "menu_proceso": destino,
-        "modulo_analisis": "Resumen histórico",
-        "modulo_maestros": "Ninguno",
-    }
+    st.session_state.menu_proceso = destino
 
 
 def retomar_conciliacion_historica(reg: dict) -> bool:
@@ -848,128 +849,7 @@ def construir_contexto_ia_real(df_rep: pd.DataFrame, res) -> str:
     return "\n".join(lineas)
 
 
-# Estilos CSS de Alto Contraste: Verde Bosque (#10251D), Blanco (#FFFFFF) y Negro (#171A18) + Tipografía Ampliada
-st.markdown(
-    """
-    <style>
-        button[kind="primary"],
-        button[data-testid="stBaseButton-primary"],
-        button[data-testid="stBaseButton-primaryFormSubmit"] {
-            background-color: #10251D;
-            border-color: #10251D;
-            color: #FFFFFF;
-        }
-
-        button[kind="primary"]:hover,
-        button[data-testid="stBaseButton-primary"]:hover,
-        button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
-            background-color: #238458;
-            border-color: #238458;
-            color: #FFFFFF;
-        }
-
-        /* Banner Superior Verde Bosque Corporativo */
-        .tesoriq-banner {
-            background: linear-gradient(135deg, #10251D, #174A35);
-            padding: 28px 32px;
-            border-radius: 14px;
-            margin-bottom: 24px;
-            box-shadow: 0 8px 22px rgba(16, 37, 29, 0.22);
-            border-left: 6px solid #8CE0B5;
-        }
-        .tesoriq-banner .tesoriq-banner-title,
-        .tesoriq-banner .tesoriq-banner-title * {
-            color: #FFFFFF !important;
-            font-family: Manrope, Inter, sans-serif;
-            font-size: 32px !important;
-            font-weight: 800 !important;
-            line-height: 1.25 !important;
-            margin: 0 0 10px 0 !important;
-            display: block;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
-        }
-        .tesoriq-banner .tesoriq-banner-sub,
-        .tesoriq-banner .tesoriq-banner-sub * {
-            color: #DDF5E8 !important;
-            font-size: 18px !important;
-            font-weight: 500 !important;
-            line-height: 1.45 !important;
-            margin: 0 !important;
-            display: block;
-        }
-
-        /* Tarjetas de Indicadores (Recuadros KPI) con fuente grande y clara */
-        .tesoriq-kpi-card {
-            background-color: #FFFFFF;
-            border: 1.5px solid #CBD5E1;
-            border-top: 5px solid #10251D;
-            border-radius: 12px;
-            padding: 20px 22px;
-            box-shadow: 0 4px 12px rgba(16, 37, 29, 0.06);
-            margin-bottom: 16px;
-        }
-        .tesoriq-kpi-card .tesoriq-kpi-label,
-        .tesoriq-kpi-card .tesoriq-kpi-label * {
-            color: #1E293B !important;
-            font-size: 17px !important;
-            font-weight: 700 !important;
-            margin-bottom: 10px !important;
-            line-height: 1.35 !important;
-            display: block;
-        }
-        .tesoriq-kpi-card .tesoriq-kpi-value,
-        .tesoriq-kpi-card .tesoriq-kpi-value * {
-            color: #10251D !important;
-            font-size: 38px !important;
-            font-weight: 800 !important;
-            line-height: 1.1 !important;
-            display: block;
-        }
-
-        /* Identidad visual corporativa TESORIQ en la barra lateral */
-        .sidebar-brand {
-            background: linear-gradient(135deg, #10251D, #174A35);
-            padding: 20px 16px;
-            border-radius: 18px;
-            margin-bottom: 18px;
-            box-shadow: 0 8px 22px rgba(16, 37, 29, 0.22);
-            border: 1px solid rgba(140, 224, 181, 0.35);
-            border-left: 5px solid #238458;
-        }
-        .sidebar-section-label {
-            font-size: 13px !important;
-            font-weight: 800 !important;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            margin: 12px 0 6px 0 !important;
-        }
-
-    </style>
-""",
-    unsafe_allow_html=True,
-)
-
-
-def render_banner(titulo: str, subtitulo: str) -> None:
-    """Renderiza un banner institucional en Verde Bosque con título blanco de 32px y subtítulo de 18px."""
-    html_banner = (
-        f'<div class="tesoriq-banner">'
-        f'<div class="tesoriq-banner-title" style="color:#FFFFFF; font-size:32px; font-weight:800; margin-bottom:8px;">{titulo}</div>'
-        f'<div class="tesoriq-banner-sub" style="color:#DDF5E8; font-size:18px; font-weight:500;">{subtitulo}</div>'
-        f'</div>'
-    )
-    st.markdown(html_banner, unsafe_allow_html=True)
-
-
-def render_kpi_card(etiqueta: str, valor: object) -> None:
-    """Renderiza un recuadro KPI de alto contraste con etiqueta de 17px y número grande de 38px."""
-    html_kpi = (
-        f'<div class="tesoriq-kpi-card">'
-        f'<div class="tesoriq-kpi-label" style="color:#1E293B; font-size:17px; font-weight:700; margin-bottom:8px;">{etiqueta}</div>'
-        f'<div class="tesoriq-kpi-value" style="color:#10251D; font-size:38px; font-weight:800;">{valor}</div>'
-        f'</div>'
-    )
-    st.markdown(html_kpi, unsafe_allow_html=True)
+cargar_estilos()
 
 
 # =============================================================================
@@ -992,25 +872,29 @@ if st.session_state.get("autenticado"):
     st.session_state.ultima_actividad = AHORA_TS
 
 if not st.session_state.get("autenticado", False):
-    render_banner("TESORIQ", "Tus finanzas. Más inteligentes.")
-    st.markdown("### Acceso seguro a tu espacio financiero")
-    with st.form("form_login_tesoriq"):
-        login_usuario = st.text_input("Usuario")
-        login_password = st.text_input("Contraseña", type="password")
-        entrar = st.form_submit_button("Ingresar a TESORIQ", type="primary", use_container_width=True)
-    if entrar:
-        usuario = operar_bd(autenticar, login_usuario, login_password)
-        if usuario:
-            st.session_state.autenticado = True
-            st.session_state.usuario_id = usuario["id"]
-            st.session_state.usuario = usuario["username"]
-            st.session_state.nombre_usuario = usuario["nombre"]
-            st.session_state.rol_usuario = usuario["rol"]
-            st.session_state.ultima_actividad = datetime.now().timestamp()
-            st.rerun()
-        else:
-            st.error("Usuario o contraseña incorrectos, o cuenta inactiva.")
-    st.caption("Cada cuenta dispone de un historial de conciliaciones independiente.")
+    with st.container(key="acceso_tesoriq"):
+        portada, formulario = st.columns([1.2, 1], gap="large", vertical_alignment="center")
+        with portada:
+            render_portada_acceso()
+        with formulario:
+            st.markdown("## Acceso seguro a tu espacio financiero")
+            with st.form("form_login_tesoriq"):
+                login_usuario = st.text_input("Usuario")
+                login_password = st.text_input("Contraseña", type="password")
+                entrar = st.form_submit_button("Ingresar a TESORIQ", type="primary", width="stretch")
+            if entrar:
+                usuario = operar_bd(autenticar, login_usuario, login_password)
+                if usuario:
+                    st.session_state.autenticado = True
+                    st.session_state.usuario_id = usuario["id"]
+                    st.session_state.usuario = usuario["username"]
+                    st.session_state.nombre_usuario = usuario["nombre"]
+                    st.session_state.rol_usuario = usuario["rol"]
+                    st.session_state.ultima_actividad = datetime.now().timestamp()
+                    st.rerun()
+                else:
+                    st.error("Usuario o contraseña incorrectos, o cuenta inactiva.")
+            st.caption("Cada cuenta dispone de un historial de conciliaciones independiente.")
     st.stop()
 
 if "tabla_tasas" not in st.session_state:
@@ -1037,97 +921,31 @@ if "ultimo_analisis_ia" not in st.session_state:
 if "ultima_pregunta_ia" not in st.session_state:
     st.session_state.ultima_pregunta_ia = ""
 
-if "menu_proceso" not in st.session_state:
-    st.session_state.menu_proceso = "Dashboard"
+# Navegación de presentación. Las vistas conservan sus comprobaciones de acceso.
+es_admin = st.session_state.get("rol_usuario") == "admin"
+menu_proceso = st.session_state.get("menu_proceso", "Dashboard")
+if menu_proceso == "Usuarios" and not es_admin:
+    menu_proceso = "Bancos y Cuentas"
+nombre_usuario = st.session_state.get("nombre_usuario", st.session_state.get("usuario", "Usuario"))
 
-if "modulo_analisis" not in st.session_state:
-    st.session_state.modulo_analisis = "Resumen histórico"
-
-if "modulo_maestros" not in st.session_state:
-    st.session_state.modulo_maestros = "Ninguno"
-
-# Procesar cualquier cambio de pestaña solicitado antes de instanciar los widgets del sidebar
-if st.session_state.get("_nav_pending"):
-    _nav = st.session_state.pop("_nav_pending")
-    if "menu_proceso" in _nav:
-        st.session_state.menu_proceso = _nav["menu_proceso"]
-    if "modulo_analisis" in _nav:
-        st.session_state.modulo_analisis = _nav["modulo_analisis"]
-    if "modulo_maestros" in _nav:
-        st.session_state.modulo_maestros = _nav["modulo_maestros"]
-
-
-# =============================================================================
-# 5. BARRA LATERAL DE NAVEGACIÓN CON LOGO VECTORIAL IMPONENTE TESORIQ
-# =============================================================================
 with st.sidebar:
-    # Logotipo vectorial TESORIQ: monograma abstracto de tres módulos.
-    st.markdown(
-        '<div class="sidebar-brand">'
-        '<svg width="100%" height="92" viewBox="0 0 300 92" role="img" aria-label="TESORIQ" xmlns="http://www.w3.org/2000/svg">'
-        '<g transform="translate(8 3)">'
-        '<path d="M67 9 C52 -2 32 8 37 27 C41 42 58 48 68 56 C79 45 94 37 96 22 C98 5 80 0 67 9 Z" fill="#238458"/>'
-        '<path d="M38 29 C21 17 5 29 12 47 C18 62 39 65 57 60 C57 47 50 36 38 29 Z" fill="#8CE0B5"/>'
-        '<path d="M96 29 C113 17 129 29 122 47 C116 62 95 65 77 60 C77 47 84 36 96 29 Z" fill="#238458"/>'
-        '<path d="M68 53 C70 67 63 78 51 89 L64 89 C75 78 79 67 76 54 Z" fill="#8CE0B5"/>'
-        '</g>'
-        '<text x="151" y="47" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="29" font-weight="800" letter-spacing="1.2">TESORIQ</text>'
-        '<text x="152" y="68" fill="#8CE0B5" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.35">Tus finanzas. Más inteligentes.</text>'
-        '</svg>'
-        '</div>',
-        unsafe_allow_html=True,
-    )
+    render_marca()
+    with st.container(key="espacio_tesoriq"):
+        st.html(
+            '<strong>Cuenta individual</strong>'
+            '<small>Empresas y grupos · Próximamente</small>'
+        )
+    render_navegacion(menu_proceso, ir_a_menu)
+    with st.container(key="salida_tesoriq"):
+        st.caption(f"Sesión: {nombre_usuario}")
+        st.caption(f"Perfil: {st.session_state.get('rol_usuario', 'usuario').capitalize()}")
+        if st.button("Cerrar sesión", icon=":material/logout:", width="stretch", type="tertiary"):
+            for clave in list(st.session_state.keys()):
+                del st.session_state[clave]
+            st.rerun()
 
-    st.markdown(
-        "<p class='sidebar-section-label'>PROCESO</p>",
-        unsafe_allow_html=True,
-    )
-    menu_proceso = st.radio(
-        "Proceso",
-        ([
-            "Dashboard",
-            "Importar",
-            "Conciliación",
-            "Reglas",
-            "Partidas pendientes",
-            "Historial",
-            "Usuarios",
-        ] if st.session_state.get("rol_usuario") == "admin" else [
-            "Dashboard", "Importar", "Conciliación", "Reglas", "Partidas pendientes", "Historial"
-        ]),
-        key="menu_proceso",
-        label_visibility="collapsed",
-    )
-
-    st.markdown("---")
-    st.markdown(
-        "<p class='sidebar-section-label'>ANÁLISIS & TASAS</p>",
-        unsafe_allow_html=True,
-    )
-    modulo_analisis = st.selectbox(
-        "Análisis",
-        ["Resumen histórico", "Gestión de Tasas BCV / Multidivisa"],
-        key="modulo_analisis",
-    )
-
-    st.markdown("---")
-    st.markdown(
-        "<p class='sidebar-section-label'>ARCHIVOS & MAESTROS</p>",
-        unsafe_allow_html=True,
-    )
-    modulo_maestros = st.selectbox(
-        "Maestros",
-        ["Ninguno", "Bancos y Cuentas", "Estados de cuenta"],
-        key="modulo_maestros",
-    )
-
-    st.markdown("---")
-    st.caption(f"Sesión: {st.session_state.get('nombre_usuario', st.session_state.get('usuario', 'Usuario'))}")
-    st.caption(f"Perfil: {st.session_state.get('rol_usuario', 'usuario').capitalize()}")
-    if st.button("Cerrar sesión", use_container_width=True):
-        for clave in list(st.session_state.keys()):
-            del st.session_state[clave]
-        st.rerun()
+render_encabezado(menu_proceso, nombre_usuario)
+render_subnavegacion(menu_proceso, ir_a_menu, es_admin)
 
 
 # =============================================================================
@@ -1168,7 +986,7 @@ if menu_proceso == "Usuarios" and st.session_state.get("rol_usuario") == "admin"
                     st.rerun()
     st.stop()
 
-if modulo_analisis == "Gestión de Tasas BCV / Multidivisa":
+if menu_proceso == TASAS:
     render_banner(
         "💱 Tasas de Cambio BCV y Conversión Multidivisa",
         "Cargue masivamente las tasas oficiales desde Excel y realice conversiones multimoneda seguras en TESORIQ.",
@@ -1204,7 +1022,7 @@ if modulo_analisis == "Gestión de Tasas BCV / Multidivisa":
         except Exception as ex:
             st.error(f"Error al leer el archivo de tasas: {ex}")
 
-elif modulo_maestros == "Bancos y Cuentas":
+elif menu_proceso == "Bancos y Cuentas":
     render_banner(
         "🏦 Bancos y Cuentas",
         "Maestro de cuentas bancarias de la empresa. Registre sus cuentas para vincularlas al importar extractos.",
@@ -1257,141 +1075,106 @@ elif modulo_maestros == "Bancos y Cuentas":
                     for c in ctas_filtradas:
                         total_mostradas += 1
                         st.markdown(
-                            f"<div style='background:#F1F5F9; border-left:4px solid #10251D; padding:10px 14px; border-radius:8px; margin-bottom:8px; font-weight:600;'>"
-                            f"💳 {c}</div>",
+                            f'<div class="tesoriq-banco">{xml_escape(c)}</div>',
                             unsafe_allow_html=True,
                         )
             if total_mostradas == 0:
                 st.info("No se encontraron cuentas que coincidan con la búsqueda.")
 
-# --- VISTA: DASHBOARD PRINCIPAL CON ACCIONES RÁPIDAS Y LINKS ACCIONABLES ---
+elif menu_proceso in PROXIMAMENTE or menu_proceso == "Estados de cuenta":
+    render_banner(menu_proceso, "Próximamente")
+
 elif menu_proceso == "Dashboard":
-    render_banner(
-        "📊 TESORIQ — Panel de Control Ejecutivo",
-        "Resumen general de conciliaciones bancarias, partidas abiertas, asientos anulados e historial corporativo.",
-    )
+    render_banner("Resumen financiero", "Conciliaciones y partidas de tu cuenta.")
     res = st.session_state.resultado_conciliacion
     historial_actual = cargar_historial_disco()
+    if res is not None:
+        resumen, fuente = res.resumen(), "Sesión actual"
+    elif historial_actual:
+        resumen, fuente = historial_actual[0], "Último cierre guardado"
+    else:
+        resumen, fuente = {}, "Sin conciliación disponible"
 
-    c1, c2, c3, c4 = st.columns(4)
-    with c1:
-        val_abiertas = (
-            (len(res.banco_pendiente) + len(res.libros_pendiente))
-            if res
-            else (len(st.session_state.movs_banco) + len(st.session_state.movs_libros))
+    banco, mayor = resumen.get("banco_pendiente"), resumen.get("libros_pendiente")
+    hay_pendientes = all(type(valor) is int and valor >= 0 for valor in (banco, mayor))
+    indicadores = (
+        ("Cierres guardados", len(historial_actual), "Historial de tu cuenta"),
+        ("Pares conciliados", resumen.get("pares_cerrados", "—"), fuente),
+        ("Partidas pendientes", banco + mayor if hay_pendientes else "—", fuente),
+        ("Asientos anulados", resumen.get("libros_anulados", "—"), fuente),
+    )
+    for columna, (etiqueta, valor, origen) in zip(st.columns(4), indicadores):
+        with columna:
+            render_kpi_card(etiqueta, valor, origen)
+
+    col_detalle, col_acciones = st.columns([2, 1], gap="medium")
+    with col_detalle:
+        with st.container(border=True):
+            st.subheader("Pendientes por origen")
+            if hay_pendientes:
+                st.caption(fuente)
+                render_pendientes(banco, mayor)
+            else:
+                st.caption("El desglose aparece cuando hay una conciliación con partidas registradas.")
+            if res is not None:
+                st.button(
+                    "Ver conciliación actual", icon=":material/visibility:",
+                    on_click=ir_a_menu, args=("Conciliación",),
+                )
+
+    with col_acciones:
+        with st.container(border=True):
+            st.subheader("Acciones rápidas")
+            for etiqueta, ruta, icono in (
+                ("Importar extracto o mayor", "Importar", "upload_file"),
+                ("Abrir conciliación", "Conciliación", "sync_alt"),
+                ("Revisar partidas pendientes", "Partidas pendientes", "checklist"),
+                ("Cargar tasas BCV", TASAS, "currency_exchange"),
+            ):
+                st.button(
+                    etiqueta, icon=f":material/{icono}:", width="stretch",
+                    on_click=ir_a_menu, args=(ruta,),
+                    type="primary" if ruta == "Importar" else "secondary",
+                )
+
+    with st.container(border=True):
+        titulo_cierres, boton_historial = st.columns([3, 1], vertical_alignment="center")
+        titulo_cierres.subheader("Conciliaciones recientes")
+        boton_historial.button(
+            "Ver historial", icon=":material/history:", width="stretch",
+            on_click=ir_a_menu, args=("Historial",),
         )
-        render_kpi_card("Partidas abiertas (Banco + Libros)", val_abiertas)
-    with c2:
-        render_kpi_card("Conciliaciones guardadas", len(historial_actual))
-    with c3:
-        render_kpi_card("Movimientos conciliados (Sesión)", len(res.pares) if res else 0)
-    with c4:
-        render_kpi_card("Asientos anulados aislados", len(getattr(res, "libros_anulados", [])) if res else 0)
-
-    col_izq, col_der = st.columns([2, 1])
-    with col_izq:
-        st.markdown("### Conciliaciones recientes")
-        with st.container(border=True):
-            if res:
-                st.success(
-                    f"✅ **Conciliación activa en memoria:** {len(res.pares)} pares conciliados | "
-                    f"{len(res.banco_pendiente)} pend. banco | {len(res.libros_pendiente)} pend. libros | "
-                    f"{len(getattr(res, 'libros_anulados', []))} anulados."
+        if not historial_actual:
+            st.info("No hay conciliaciones recientes.")
+        for idx_h, reg_h in enumerate(historial_actual[:5]):
+            etiqueta = xml_escape(str(reg_h.get("etiqueta", "Conciliación")))
+            fecha = xml_escape(str(reg_h.get("fecha_cierre", "Sin fecha")))
+            c_info, c_retomar, c_consolidado = st.columns([3, 1.2, 1.2], vertical_alignment="center")
+            with c_info:
+                st.html(f"<strong>{etiqueta}</strong>")
+                st.caption(
+                    f"{fecha} · {reg_h.get('pares_cerrados', '—')} pares · "
+                    f"Banco: {reg_h.get('banco_pendiente', '—')} · Mayor: {reg_h.get('libros_pendiente', '—')}"
                 )
-                b_ir1, b_ir2 = st.columns(2)
-                with b_ir1:
-                    st.button(
-                        "🔍 Ir al Detalle de la Conciliación Actual",
-                        on_click=ir_a_menu,
-                        args=("Conciliación",),
-                        type="primary",
-                        use_container_width=True,
-                    )
-                with b_ir2:
-                    st.button(
-                        "📌 Ver Partidas Pendientes y Anulados",
-                        on_click=ir_a_menu,
-                        args=("Partidas pendientes",),
-                        use_container_width=True,
-                    )
-
-            if historial_actual:
-                st.markdown("#### 🗂️ Últimos cierres guardados (acceso directo)")
-                for idx_h, reg_h in enumerate(historial_actual[:5]):
-                    etiqueta_h = reg_h.get("etiqueta", f"Conciliación #{len(historial_actual) - idx_h}")
-                    fecha_h = reg_h.get("fecha_cierre", "Sin fecha")
-                    c_info, c_btn1, c_btn2 = st.columns([3, 1.3, 1.3])
-                    with c_info:
-                        st.markdown(
-                            f"**{etiqueta_h}** ({fecha_h})  \n"
-                            f"<span style='font-size:13px;'>"
-                            f"Conciliados: {reg_h.get('pares_cerrados', 0)} • "
-                            f"Pend. Banco: {reg_h.get('banco_pendiente', 0)} • "
-                            f"Pend. Libros: {reg_h.get('libros_pendiente', 0)} • "
-                            f"Anulados: {reg_h.get('libros_anulados', 0)}</span>",
-                            unsafe_allow_html=True,
-                        )
-                    with c_btn1:
-                        if st.button(
-                            "🔄 Retomar / Editar",
-                            key=f"dash_retomar_{idx_h}",
-                            use_container_width=True,
-                        ):
-                            if retomar_conciliacion_historica(reg_h):
-                                ir_a_menu("Conciliación")
-                                st.rerun()
-                            else:
-                                st.session_state.historial_seleccionado_idx = idx_h
-                                ir_a_menu("Historial")
-                                st.rerun()
-                    with c_btn2:
-                        if st.button(
-                            "📜 Ver Consolidado",
-                            key=f"dash_ver_hist_{idx_h}",
-                            use_container_width=True,
-                        ):
-                            st.session_state.historial_seleccionado_idx = idx_h
-                            ir_a_menu("Historial")
-                            st.rerun()
-                    st.markdown("<hr style='margin:6px 0; border-color:#F1F5F9;'>", unsafe_allow_html=True)
-            elif not res:
-                st.info(
-                    "📄 **No hay conciliaciones recientes.** Utilice los botones de **Acciones rápidas** a la derecha para importar sus archivos e iniciar su primera conciliación."
-                )
-
-    with col_der:
-        st.markdown("### Acciones rápidas")
-        with st.container(border=True):
-            st.button(
-                "📂 Importar extracto o mayor",
-                on_click=ir_a_menu,
-                args=("Importar",),
-                use_container_width=True,
-                type="primary",
-            )
-            st.button(
-                "⚡ Ir al Motor de Conciliación",
-                on_click=ir_a_menu,
-                args=("Conciliación",),
-                use_container_width=True,
-            )
-            st.button(
-                "📌 Revisar Partidas Pendientes",
-                on_click=ir_a_menu,
-                args=("Partidas pendientes",),
-                use_container_width=True,
-            )
-            st.button(
-                "📜 Abrir Historial y Consolidados",
-                on_click=ir_a_menu,
-                args=("Historial",),
-                use_container_width=True,
-            )
-            st.button(
-                "💱 Cargar Tasas BCV / Multidivisa",
-                on_click=lambda: st.session_state.update({"modulo_analisis": "Gestión de Tasas BCV / Multidivisa"}),
-                use_container_width=True,
-            )
+            with c_retomar:
+                if st.button(
+                    "Retomar / Editar", icon=":material/restart_alt:",
+                    key=f"dash_retomar_{idx_h}", width="stretch",
+                ):
+                    if retomar_conciliacion_historica(reg_h):
+                        ir_a_menu("Conciliación")
+                    else:
+                        st.session_state.historial_seleccionado_idx = idx_h
+                        ir_a_menu("Historial")
+                    st.rerun()
+            with c_consolidado:
+                if st.button(
+                    "Ver consolidado", icon=":material/description:",
+                    key=f"dash_ver_hist_{idx_h}", width="stretch",
+                ):
+                    st.session_state.historial_seleccionado_idx = idx_h
+                    ir_a_menu("Historial")
+                    st.rerun()
 
 elif menu_proceso == "Importar":
     render_banner(
