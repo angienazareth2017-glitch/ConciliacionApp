@@ -1,5 +1,10 @@
 # Historial de cambios de TESORIQ PRO
 
+## 29 de noviembre de 2026 · Laboratorio experimental BI-04
+
+- Añade un visor local de las tres modalidades de Banking Intelligence con datos sintéticos, filtros y evidencia.
+- Presenta por separado la revisión de identidad, la evaluación, la confirmación y la conciliación. [Guía y alcance](BI_V01_LAB.md)
+
 ## 29 de noviembre de 2026 · Piloto local BI-03
 
 - Implementa el paquete Python local con tres modalidades sintéticas, identidad, evidencia y clasificación trazable de solo lectura.

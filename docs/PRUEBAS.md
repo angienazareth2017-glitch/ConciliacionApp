@@ -1,5 +1,20 @@
 # Evidencia y pruebas de TESORIQ PRO
 
+## BI-04 · Laboratorio experimental
+
+Validación local en Python 3.12.14 y Streamlit 1.67.0. Los datos son las muestras sintéticas de BI-03. La interfaz no se desplegó.
+
+| Comprobación | Resultado |
+| --- | --- |
+| Regresión de BI-03 y aplicación base | **33 de 33**. Pasaron T01–T24, C1–C4 y las cinco pruebas de estabilización existentes. |
+| Vista y controles decimales | **Pasó en AppTest.** M1, M2 y M3 muestran los conteos, entradas y controles firmados del oráculo. |
+| Identidad ambigua | **Pasó en AppTest y Chromium.** En el ejemplo T08 aparece BN-001 por 1.000,00 VES con el candidato B-00001. Se conservan los 4 movimientos y 785,00 VES de M1. |
+| Tabla filtrable | **Pasó en AppTest y Chromium.** Filtros de estado, sentido y referencia, resultado vacío y preservación de la referencia textual `0007`. Los indicadores conservan el alcance de la muestra completa. |
+| Sugerencia, confirmación y conciliación | **Pasó en AppTest y Chromium.** La contradicción de M2 conserva dos fuentes. La sugerencia de cobranza muestra regla y confianza alta con confirmación pendiente. Se verificó ausencia de controles de carga, edición y confirmación. |
+| Navegador | **Pasó en Chromium 158.** Escritorio de 1440×1050 y móvil de 390×844. Se comprobaron el logo oficial, las fuentes locales, la disponibilidad del control para abrir la barra lateral en móvil, la ausencia de solicitudes HTTP externas durante el recorrido y la separación de las secciones de evidencia. |
+
+Resultado combinado **38 de 38**. Las capturas muestran el resumen y la evidencia de M2, el solapamiento sintético en M1 y la vista móvil. Los controles de estabilización en nube conservan su evaluación previa. [Guía del laboratorio](BI_V01_LAB.md)
+
 ## Revisión BI-02 · 29 de noviembre de 2026
 
 La rama que figura en el registro de Streamlit Cloud es `tesoriq/estabilizacion-persistencia-contraste`, con entrada `aplicacion.py`. GitHub mostró `d58383f` como último commit. La captura de Inicio y las vistas aportadas por Angie evidencian acceso, navegación, tema oscuro y visualización de un consolidado histórico existente. Ese recorrido parcial no identifica el SHA servido por el proceso, ni demuestra un reinicio controlado o una regresión completa.
