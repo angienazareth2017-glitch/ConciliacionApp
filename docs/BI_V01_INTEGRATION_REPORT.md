@@ -2,6 +2,8 @@
 
 **TESORIQ PRO · 29 de noviembre de 2026.** Rama independiente `tesoriq/bi-integracion-controlada`. El adaptador histórico y la lectura por propietario se verificaron localmente con cierres sintéticos. El laboratorio continúa como una pantalla separada. La conexión de la nueva lectura con la sesión y la navegación de la aplicación corresponde a BI-05B, sujeto a aprobación.
 
+Seguimiento de la aprobación de Angie y de la candidata posterior en el [informe BI-05B](BI_V01_HISTORIAL.md).
+
 ## Auditoría de versiones
 
 | Referencia | Último commit verificado en GitHub | Implicación |

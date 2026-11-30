@@ -1,5 +1,9 @@
 # Evidencia y pruebas de TESORIQ PRO
 
+## BI-05B · Vista histórica en la aplicación
+
+Pasaron **63 pruebas locales** con la opción de PostgreSQL habilitada. Incluyen las 52 de BI-05A, nueve de la vista autenticada y dos en un PostgreSQL 17.12 temporal. Se ejecutaron únicamente cierres sintéticos. [Resultados, reproducción y pendientes de nube](BI_V01_HISTORIAL.md#configuración-local-y-pruebas)
+
 ## BI-05A · Integración histórica local
 
 Se repitieron las 38 pruebas de BI-04. En la rama independiente pasaron 52 pruebas, incluidas 13 de lectura y aislamiento en SQLite en memoria y una de columna numérica. En Chromium 158 se recorrieron las tres modalidades y se comprobó el orden ascendente por importe. La evidencia de EST-01 a EST-04 en nube conserva la situación documentada. [Controles y resultados](BI_V01_INTEGRATION_REPORT.md#pruebas-y-controles)

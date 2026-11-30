@@ -1,5 +1,9 @@
 # Diagnóstico técnico y funcional de TESORIQ PRO
 
+## Banking Intelligence · Vista histórica BI-05B
+
+La candidata integra la lectura de cierres propios en **Inteligencia bancaria**. Cada usuario del piloto requiere una asignación de cierres sintéticos a una única cuenta VES. El recorrido y el aislamiento se verificaron en local, incluido PostgreSQL 17.12. La publicación en Streamlit Cloud sigue pendiente. [Informe BI-05B](BI_V01_HISTORIAL.md)
+
 ## Banking Intelligence · Preparación BI-05A
 
 El adaptador histórico verifica alcance y propiedad de solo lectura con datos sintéticos. La visualización corregida funciona en el laboratorio. La aplicación activa queda fuera de BI-05A y la aceptación en nube conserva su estado. [Matriz y alcance](BI_V01_INTEGRATION_REPORT.md)

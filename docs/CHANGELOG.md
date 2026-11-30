@@ -1,5 +1,10 @@
 # Historial de cambios de TESORIQ PRO
 
+## 29 de noviembre de 2026 · Vista histórica BI-05B
+
+- Conecta **Inteligencia bancaria** con la lectura de cierres propios autorizados en la rama candidata.
+- Reutiliza las tarjetas y la evidencia del laboratorio. Incorpora orden decimal exacto en el visor del historial, autorización de cierres por configuración y transacciones de solo lectura. [Informe](BI_V01_HISTORIAL.md)
+
 ## 29 de noviembre de 2026 · Preparación de integración BI-05A
 
 - Añade lectura de cierres propios y un adaptador de JSON histórico sin escritura.

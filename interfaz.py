@@ -59,11 +59,12 @@ def seccion_activa(destino: str) -> str:
     return next((seccion for seccion, ruta, _ in _NAVEGACION if destino == ruta), "Inicio")
 
 
-def render_navegacion(destino: str, cambiar) -> None:
+def render_navegacion(destino: str, cambiar, *, historial_bi: bool = False) -> None:
     activa = seccion_activa(destino)
     with st.container(key="navegacion_tesoriq"):
         for indice, (seccion, ruta, icono) in enumerate(_NAVEGACION):
-            etiqueta = f"{seccion} *Próximamente*" if seccion in PROXIMAMENTE else seccion
+            pendiente = seccion in PROXIMAMENTE and not (historial_bi and seccion == "Inteligencia bancaria")
+            etiqueta = f"{seccion} *Próximamente*" if pendiente else seccion
             st.button(
                 etiqueta,
                 icon=f":material/{icono}:",
