@@ -1,5 +1,9 @@
 # Diagnóstico técnico y funcional de TESORIQ PRO
 
+## Banking Intelligence · Preparación BI-05A
+
+El adaptador histórico verifica alcance y propiedad de solo lectura con datos sintéticos. La visualización corregida funciona en el laboratorio. La aplicación activa queda fuera de BI-05A y la aceptación en nube conserva su estado. [Matriz y alcance](BI_V01_INTEGRATION_REPORT.md)
+
 ## Banking Intelligence · Laboratorio BI-04
 
 La rama derivada de BI-03 incorpora [un laboratorio Streamlit de solo lectura](BI_V01_LAB.md) para datos sintéticos en VES. La app activa y la navegación productiva quedan fuera de esta entrega. La [evidencia de pruebas](PRUEBAS.md#bi-04--laboratorio-experimental) es local.

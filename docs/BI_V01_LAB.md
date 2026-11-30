@@ -34,7 +34,7 @@ En **Evidencia del movimiento** se distinguen **evaluación**, **confirmación**
 ## Implementación y límites
 
 - `laboratorio_bi.py` lee los fixtures de BI-03, invoca el motor y presenta sus salidas. El ejemplo T08 usa un subconjunto de un único registro del CSV existente.
-- Los importes se presentan desde decimales, con signo, dos centavos y alineación a la derecha. La búsqueda y el filtro de sentido preservan los valores decimales. La columna de importe es textual y su ordenamiento nativo es lexicográfico.
+- En BI-04 el importe se presenta como texto. La rama de [BI-05A](BI_V01_INTEGRATION_REPORT.md) corrige el ordenamiento con una columna numérica de dos decimales y mantiene los controles exactos del motor.
 - El estilo usa la paleta de TESORIQ, Manrope e Inter locales y el recurso oficial aprobado en [UI Premium 2A](https://github.com/angienazareth2017-glitch/ConciliacionApp/commit/21ed47c0c01f9f95ee748f756f0f0dc34f6c795f). Se reutiliza solo el archivo de marca. La tabla puede desplazarse horizontalmente dentro de su contenedor en móvil. La selección de modalidad queda en la barra lateral desplegable.
 - Las tres modalidades del laboratorio usan únicamente los archivos de prueba del repositorio. La pantalla carece de controles para cargar datos, guardar o confirmar categorías. La incorporación a la app en producción requiere otra autorización.
 

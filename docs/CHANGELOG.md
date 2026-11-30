@@ -1,5 +1,10 @@
 # Historial de cambios de TESORIQ PRO
 
+## 29 de noviembre de 2026 · Preparación de integración BI-05A
+
+- Añade lectura de cierres propios y un adaptador de JSON histórico sin escritura.
+- Corrige el orden de importes y mejora el contraste del laboratorio. [Informe](BI_V01_INTEGRATION_REPORT.md)
+
 ## 29 de noviembre de 2026 · Laboratorio experimental BI-04
 
 - Añade un visor local de las tres modalidades de Banking Intelligence con datos sintéticos, filtros y evidencia.

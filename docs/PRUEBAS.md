@@ -1,5 +1,9 @@
 # Evidencia y pruebas de TESORIQ PRO
 
+## BI-05A · Integración histórica local
+
+Se repitieron las 38 pruebas de BI-04. En la rama independiente pasaron 52 pruebas, incluidas 13 de lectura y aislamiento en SQLite en memoria y una de columna numérica. En Chromium 158 se recorrieron las tres modalidades y se comprobó el orden ascendente por importe. La evidencia de EST-01 a EST-04 en nube conserva la situación documentada. [Controles y resultados](BI_V01_INTEGRATION_REPORT.md#pruebas-y-controles)
+
 ## BI-04 · Laboratorio experimental
 
 Validación local en Python 3.12.14 y Streamlit 1.67.0. Los datos son las muestras sintéticas de BI-03. La interfaz no se desplegó.

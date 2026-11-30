@@ -63,8 +63,17 @@ class LaboratorioBITest(unittest.TestCase):
         self.assertFalse(app.exception)
         tabla = app.dataframe[0].value
         self.assertEqual(tabla["Movimiento"].tolist(), ["BN-001"])
-        self.assertEqual(tabla["Importe VES"].tolist(), ["1.000,00"])
+        self.assertEqual(tabla["Importe VES"].tolist(), [1000.0])
         self.assertEqual(tabla["Referencia"].tolist(), ["0007"])
+
+    def test_importe_es_numerico_en_la_tabla_y_mantiene_el_control_decimal(self):
+        app = self.abrir()
+        tabla = app.dataframe[0].value
+        self.assertEqual(tabla["Importe VES"].dtype.kind, "f")
+        self.assertEqual(tabla.sort_values("Importe VES").head(3)["Importe VES"].tolist(),
+                         [-500.0, -300.0, -240.0])
+        self.assertEqual(tabla["Importe VES"].sum(), 278.0)
+        self.assertIn("278,00", self.html(app))
 
     def test_evidencia_y_estados_independientes(self):
         app = self.abrir()

@@ -1,4 +1,5 @@
 """Adaptador de cierres históricos sintéticos sin ejecutar la conciliación."""
+from collections import Counter
 from dataclasses import dataclass, replace
 from typing import Mapping
 
@@ -19,6 +20,7 @@ class PerfilCierre:
 
 _CAMPOS_RESUMEN = ("etiqueta", "fecha_cierre", "pares_cerrados", "banco_pendiente", "libros_pendiente", "libros_anulados")
 _CAMPOS_PERDIDOS = ("archivo_original", "hoja", "fila_fisica", "id_banco_nativo", "cuenta_contable_original")
+_CAMPOS_SERIE = ("id", "origen", "fecha", "monto", "descripcion", "referencia", "moneda")
 
 
 def preparar_cierre(payload: Mapping, alcance: Alcance, id_cierre: str, *, perfil=PerfilCierre()) -> Carga:
@@ -41,13 +43,18 @@ def preparar_cierre(payload: Mapping, alcance: Alcance, id_cierre: str, *, perfi
         if not isinstance(filas, list):
             incidencias.append(Incidencia("detalle_invalido", f"La lista de {lado} no es válida.", (lote.lote_id,)))
             continue
+        ids_legados = Counter(f["id"] for f in filas if isinstance(f, dict)
+                              and f.get("origen") == lado and isinstance(f.get("id"), str) and f["id"].strip())
         for ordinal, fila in enumerate(filas, 1):
-            obs = observacion(lote, lado, ordinal, fila if isinstance(fila, dict) else {"valor": fila},
-                              faltantes=_CAMPOS_PERDIDOS, legado=True)
+            registro = fila if isinstance(fila, dict) else {"valor": fila}
+            faltantes = _CAMPOS_PERDIDOS + tuple(c for c in _CAMPOS_SERIE if c not in registro)
+            obs = observacion(lote, lado, ordinal, registro, faltantes=faltantes, legado=True)
             observaciones.append(obs)
             try:
                 if not isinstance(fila, dict) or fila.get("origen") != lado:
                     raise EntradaInvalida("origen_invalido", f"Se esperaba una fila de {lado}.")
+                if obs.id_legado and ids_legados[obs.id_legado] > 1:
+                    raise EntradaInvalida("id_legado_repetido", "El cierre repite el ID interno en el mismo origen.")
                 dia = fecha(fila.get("fecha"))
                 monto = importe(fila.get("monto"))
                 divisa = moneda(fila.get("moneda"), solo_ves=lado == "banco")

@@ -5,8 +5,8 @@
     --bi-esmeralda: #238458;
     --bi-menta: #8CE0B5;
     --bi-texto: #F4F6F4;
-    --bi-secundario: #B7C8BD;
-    --bi-borde: #3D5146;
+    --bi-secundario: #CADBD0;
+    --bi-borde: #526C5C;
     --bi-ambar: #F3CE8B;
     --bi-neutro: #BFCFC7;
 }
@@ -14,9 +14,9 @@
 [data-testid="stAppViewContainer"] .block-container { padding-top: 3.28rem; max-width: 92rem; }
 [data-testid="stAppDeployButton"] { display: none; }
 [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: 2.55rem; }
-[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] p { color: var(--bi-secundario); }
 [data-testid="stCaptionContainer"],
-[data-testid="stCaptionContainer"] p { color: var(--bi-secundario); }
+[data-testid="stCaptionContainer"] p { color: var(--bi-secundario) !important; opacity: 1; }
 [data-testid="stSidebar"] [data-testid="stRadio"] label p { color: var(--bi-texto); }
 [data-testid="stMarkdownContainer"] h2 { padding-bottom: .28rem; }
 :is([data-testid="stSidebar"], [data-testid="stMain"]) :is(button, input):focus-visible {
@@ -131,7 +131,7 @@
 }
 .bi-resultado { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .18rem .62rem; }
 .bi-resultado strong { font-size: .81rem; color: var(--bi-texto); }
-.bi-resultado small { color: var(--bi-secundario); font-size: .77rem; font-variant-numeric: tabular-nums; }
+.bi-resultado small { color: var(--bi-secundario); font-size: .82rem; font-variant-numeric: tabular-nums; }
 .bi-pista { grid-column: 1 / -1; background: #394A42; height: .34rem; border-radius: 999px; overflow: hidden; }
 .bi-pista span { display: block; height: 100%; border-radius: inherit; background: var(--bi-tono); }
 .bi-sugerida { --bi-tono: var(--bi-menta); --bi-etiqueta-fondo: #254737; }
@@ -151,7 +151,7 @@
     overflow-wrap: anywhere;
 }
 .bi-evidencia p { margin: .25rem 0 0; color: var(--bi-secundario); font-size: .85rem; }
-.bi-meta { color: var(--bi-secundario); font-size: .79rem; }
+.bi-meta { color: var(--bi-secundario); font-size: .84rem; }
 
 @media (max-width: 760px) {
     [data-testid="stAppViewContainer"] .block-container { padding: 3.3rem .9rem 1.6rem; }

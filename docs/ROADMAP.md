@@ -18,8 +18,9 @@ La optimización de 50.000 a 200.000 movimientos queda suspendida. El banco de p
 1. Completar la aceptación de EST-01 a EST-03 según la secuencia aprobada. Registrar el estado de recuperación de EST-04 y su evidencia por separado. [Estado de estabilización](PRUEBAS.md#revisión-bi-02--29-de-noviembre-de-2026)
 2. **Completado.** Angie aprobó la identidad y deduplicación, el perfil CSV inicial y la taxonomía con sus reglas de evidencia del [diseño BI-02](BI_V01_TECHNICAL_DESIGN.md). [Registro de aprobación](DECISIONES.md#aprobación-técnica-de-banking-intelligence-v01--29-de-noviembre-de-2026).
 3. **Completado en local.** Angie autorizó por separado implementar y probar BI-03 en una cuenta sintética VES, con tres modalidades y clasificación de solo lectura. Pasaron T01–T24. BI-04 añade un [laboratorio Streamlit local independiente](BI_V01_LAB.md). La aceptación de estabilización sigue el paso 1 y la incorporación productiva exige autorización posterior. [Informe del motor](BI_V01_PILOT_REPORT.md)
-4. Diseñar el repositorio durable para las tres modalidades. Antes de escribir o usar datos de clientes, aprobar identidad persistente, permisos por empresa, recuperación y trazabilidad.
-5. Incorporar enriquecimiento posterior, maestro de contrapartes y homologación por empresa. Con confirmaciones trazables, habilitar clasificación individual y masiva y reutilización de patrones privados.
-6. Conectar Cash Flow cuando estén resueltos los recuentos de movimientos, las partidas sin clasificar, los traspasos y las condiciones de saldos y moneda.
+4. **BI-05A completado en local.** Adaptador histórico de solo lectura, aislamiento y laboratorio corregido. BI-05B necesita aprobación para conectar la ruta de la app. [Informe de integración](BI_V01_INTEGRATION_REPORT.md)
+5. Diseñar el repositorio durable para las tres modalidades. Antes de escribir o usar datos de clientes, aprobar identidad persistente, permisos por empresa, recuperación y trazabilidad.
+6. Incorporar enriquecimiento posterior, maestro de contrapartes y homologación por empresa. Con confirmaciones trazables, habilitar clasificación individual y masiva y reutilización de patrones privados.
+7. Conectar Cash Flow cuando estén resueltos los recuentos de movimientos, las partidas sin clasificar, los traspasos y las condiciones de saldos y moneda.
 
 Esta secuencia propone un orden técnico dentro de las etapas aprobadas. El detalle permanece en el [backlog](BACKLOG.md) y en [los criterios de aceptación](REQUERIMIENTOS.md#banking-intelligence).
