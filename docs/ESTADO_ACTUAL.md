@@ -1,5 +1,21 @@
 # Diagnóstico técnico y funcional de TESORIQ PRO
 
+## Banking Intelligence · Vista histórica BI-05B
+
+La candidata integra la lectura de cierres propios en **Inteligencia bancaria**. Cada usuario del piloto requiere una asignación de cierres sintéticos a una única cuenta VES. El recorrido y el aislamiento se verificaron en local, incluido PostgreSQL 17.12. La publicación en Streamlit Cloud sigue pendiente. [Informe BI-05B](BI_V01_HISTORIAL.md)
+
+## Banking Intelligence · Preparación BI-05A
+
+El adaptador histórico verifica alcance y propiedad de solo lectura con datos sintéticos. La visualización corregida funciona en el laboratorio. La aplicación activa queda fuera de BI-05A y la aceptación en nube conserva su estado. [Matriz y alcance](BI_V01_INTEGRATION_REPORT.md)
+
+## Banking Intelligence · Laboratorio BI-04
+
+La rama derivada de BI-03 incorpora [un laboratorio Streamlit de solo lectura](BI_V01_LAB.md) para datos sintéticos en VES. La app activa y la navegación productiva quedan fuera de esta entrega. La [evidencia de pruebas](PRUEBAS.md#bi-04--laboratorio-experimental) es local.
+
+## Banking Intelligence · Diseño técnico BI-02
+
+El primer piloto ya tiene una propuesta de [diseño técnico](BI_V01_TECHNICAL_DESIGN.md), [contrato](BI_MOVEMENT_CONTRACT.md), [taxonomía](BI_CLASSIFICATION_TAXONOMY.md) y [casos sintéticos](BI_TEST_CASES.md). En `tesoriq/banking-intelligence-v01`, derivada de `d58383f`, quedaron [aprobadas la política de identidad y deduplicación, el perfil CSV inicial y la taxonomía con sus reglas de evidencia](DECISIONES.md#aprobación-técnica-de-banking-intelligence-v01--29-de-noviembre-de-2026). El piloto Python BI-03 está implementado y verificado localmente con datos sintéticos. La incorporación a Streamlit espera autorización. [Informe](BI_V01_PILOT_REPORT.md) El [estado de estabilización](PRUEBAS.md#revisión-bi-02--29-de-noviembre-de-2026) diferencia la evidencia local y la evidencia parcial de la app existente.
+
 ## Actualización de estabilización
 
 La rama `tesoriq/cierre-estabilizacion` corrige el indicador «Activo/Inactivo» del panel de usuarios. La suite automatizada local pasó 4 de 4 casos e incluye aislamiento por propietario, roles, revocación y un recorrido completo de conciliación. Las pruebas no se conectaron a Supabase. EST-01, EST-02 y EST-03 siguen pendientes de aceptación en Streamlit Cloud. [Resultados y prueba guiada](PRUEBAS.md#cierre-de-estabilización--28-de-noviembre-de-2026)

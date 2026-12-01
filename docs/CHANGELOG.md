@@ -1,5 +1,32 @@
 # Historial de cambios de TESORIQ PRO
 
+## 29 de noviembre de 2026 · Vista histórica BI-05B
+
+- Conecta **Inteligencia bancaria** con la lectura de cierres propios autorizados en la rama candidata.
+- Reutiliza las tarjetas y la evidencia del laboratorio. Incorpora orden decimal exacto en el visor del historial, autorización de cierres por configuración y transacciones de solo lectura. [Informe](BI_V01_HISTORIAL.md)
+
+## 29 de noviembre de 2026 · Preparación de integración BI-05A
+
+- Añade lectura de cierres propios y un adaptador de JSON histórico sin escritura.
+- Corrige el orden de importes y mejora el contraste del laboratorio. [Informe](BI_V01_INTEGRATION_REPORT.md)
+
+## 29 de noviembre de 2026 · Laboratorio experimental BI-04
+
+- Añade un visor local de las tres modalidades de Banking Intelligence con datos sintéticos, filtros y evidencia.
+- Presenta por separado la revisión de identidad, la evaluación, la confirmación y la conciliación. [Guía y alcance](BI_V01_LAB.md)
+
+## 29 de noviembre de 2026 · Piloto local BI-03
+
+- Implementa el paquete Python local con tres modalidades sintéticas, identidad, evidencia y clasificación trazable de solo lectura.
+- Pasan 24 casos BI, cuatro controles C1–C4 y cinco pruebas existentes de la aplicación. [Informe y reproducción](BI_V01_PILOT_REPORT.md)
+- La integración en Streamlit queda pendiente de autorización.
+
+## 29 de noviembre de 2026 · Diseño BI-02 y aprobación técnica
+
+- Documenta el piloto de lectura de una cuenta sintética en VES, las tres modalidades, la identidad de movimientos y la precedencia de evidencia.
+- Añade un contrato, taxonomía de cuatro niveles y 24 casos de aceptación previstos. Registra la evidencia disponible para EST-01 a EST-04.
+- Angie aprueba la política de identidad y deduplicación, el perfil CSV inicial y la taxonomía con sus reglas de evidencia. La implementación queda pendiente. [Registro de aprobación](DECISIONES.md#aprobación-técnica-de-banking-intelligence-v01--29-de-noviembre-de-2026)
+
 ## 28 de noviembre de 2026 · Cierre de estabilización en pruebas
 
 - El panel Usuarios muestra «Activo» e «Inactivo» para los valores booleanos de PostgreSQL.

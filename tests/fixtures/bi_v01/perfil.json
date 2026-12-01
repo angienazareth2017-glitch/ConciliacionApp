@@ -1,0 +1,17 @@
+{
+  "propietario_id": "PERSONA-SIM-A",
+  "cuenta_id": "CTA-SIM-01",
+  "id_cierre": "CIERRE-SIM-01",
+  "homologaciones": {
+    "CXC-SIM": "ENT.OPE.COB.CLI",
+    "IVA-SIM": "SAL.OPE.TRI.FIS"
+  },
+  "cuentas_propias": {
+    "CTA-SIM-AUX": [
+      "TRP-05"
+    ]
+  },
+  "ordinales_banco_contable": [
+    1
+  ]
+}

@@ -1,5 +1,43 @@
 # Evidencia y pruebas de TESORIQ PRO
 
+## BI-05B · Vista histórica en la aplicación
+
+Pasaron **63 pruebas locales** con la opción de PostgreSQL habilitada. Incluyen las 52 de BI-05A, nueve de la vista autenticada y dos en un PostgreSQL 17.12 temporal. Se ejecutaron únicamente cierres sintéticos. [Resultados, reproducción y pendientes de nube](BI_V01_HISTORIAL.md#configuración-local-y-pruebas)
+
+## BI-05A · Integración histórica local
+
+Se repitieron las 38 pruebas de BI-04. En la rama independiente pasaron 52 pruebas, incluidas 13 de lectura y aislamiento en SQLite en memoria y una de columna numérica. En Chromium 158 se recorrieron las tres modalidades y se comprobó el orden ascendente por importe. La evidencia de EST-01 a EST-04 en nube conserva la situación documentada. [Controles y resultados](BI_V01_INTEGRATION_REPORT.md#pruebas-y-controles)
+
+## BI-04 · Laboratorio experimental
+
+Validación local en Python 3.12.14 y Streamlit 1.67.0. Los datos son las muestras sintéticas de BI-03. La interfaz no se desplegó.
+
+| Comprobación | Resultado |
+| --- | --- |
+| Regresión de BI-03 y aplicación base | **33 de 33**. Pasaron T01–T24, C1–C4 y las cinco pruebas de estabilización existentes. |
+| Vista y controles decimales | **Pasó en AppTest.** M1, M2 y M3 muestran los conteos, entradas y controles firmados del oráculo. |
+| Identidad ambigua | **Pasó en AppTest y Chromium.** En el ejemplo T08 aparece BN-001 por 1.000,00 VES con el candidato B-00001. Se conservan los 4 movimientos y 785,00 VES de M1. |
+| Tabla filtrable | **Pasó en AppTest y Chromium.** Filtros de estado, sentido y referencia, resultado vacío y preservación de la referencia textual `0007`. Los indicadores conservan el alcance de la muestra completa. |
+| Sugerencia, confirmación y conciliación | **Pasó en AppTest y Chromium.** La contradicción de M2 conserva dos fuentes. La sugerencia de cobranza muestra regla y confianza alta con confirmación pendiente. Se verificó ausencia de controles de carga, edición y confirmación. |
+| Navegador | **Pasó en Chromium 158.** Escritorio de 1440×1050 y móvil de 390×844. Se comprobaron el logo oficial, las fuentes locales, la disponibilidad del control para abrir la barra lateral en móvil, la ausencia de solicitudes HTTP externas durante el recorrido y la separación de las secciones de evidencia. |
+
+Resultado combinado **38 de 38**. Las capturas muestran el resumen y la evidencia de M2, el solapamiento sintético en M1 y la vista móvil. Los controles de estabilización en nube conservan su evaluación previa. [Guía del laboratorio](BI_V01_LAB.md)
+
+## Revisión BI-02 · 29 de noviembre de 2026
+
+La rama que figura en el registro de Streamlit Cloud es `tesoriq/estabilizacion-persistencia-contraste`, con entrada `aplicacion.py`. GitHub mostró `d58383f` como último commit. La captura de Inicio y las vistas aportadas por Angie evidencian acceso, navegación, tema oscuro y visualización de un consolidado histórico existente. Ese recorrido parcial no identifica el SHA servido por el proceso, ni demuestra un reinicio controlado o una regresión completa.
+
+| Requisito | Evidencia revisada | Estado de aceptación |
+| --- | --- | --- |
+| EST-01 · Persistencia | Se documentaron pruebas locales de persistencia y se observa un cierre existente en la app. | **Pendiente en nube.** Falta mostrar el mismo cierre sintético y el acceso de las dos cuentas después de un reinicio controlado. |
+| EST-02 · Aislamiento y roles | La suite local comprueba filtros de lectura, edición y borrado por propietario, acceso al panel por rol y revocación. | **Pendiente en nube.** No consta el recorrido acreditado con las cuentas ficticias A, B y administrador ni la revocación. |
+| EST-03 · Regresión y contraste | La suite local comprueba importación CSV/XLSX, aviso de saldos, guardado, reapertura, exportación y estados booleanos. Las capturas muestran funcionamiento parcial del acceso, navegación y consulta del consolidado. | **Parcial en nube.** Falta ejecutar y registrar el recorrido completo con archivos sintéticos, Excel y ambos estados. |
+| EST-04 · Línea base recuperable | La rama y el commit de referencia están registrados. Hay [respaldo del código](https://github.com/angienazareth2017-glitch/ConciliacionApp/tree/tesoriq/respaldo-ui-d58383f) y [reversión visual preparada](https://github.com/angienazareth2017-glitch/ConciliacionApp/tree/tesoriq/restauracion-ui). | **Parcial.** Falta inventario efectivo de dependencias del entorno desplegado, evidencia de una copia de datos y restauración acreditada en un entorno autorizado. La preparación del retorno de interfaz se refiere al código. |
+
+Se repitió `python -m unittest discover -s tests -v` en la base `d58383f` con Python 3.12 y Streamlit 1.67.0. Pasaron **5 de 5** pruebas locales con datos sintéticos y SQLite en memoria como doble de pruebas. Los cuatro casos unitarios sintéticos de las reglas C1–C4 también se ejecutaron localmente. Esta revisión no ejecutó pruebas en Streamlit Cloud, ni se conectó a PostgreSQL desplegado, ni reinició o restauró un entorno. La [guía histórica](#prueba-guiada-de-aceptación-en-streamlit-cloud) se conserva como referencia de evidencias a obtener, sujeta al alcance que se autorice para el entorno actual.
+
+Para BI-02 se verificaron la aritmética del oráculo sintético y la coherencia de referencias de categorías y reglas. Los 24 [casos BI](BI_TEST_CASES.md) fueron ejecutados localmente durante BI-03. [Resultados individuales y regresión](BI_V01_PILOT_REPORT.md#resultados-individuales). Ninguna prueba de BI-03 cambia el estado de EST-01 a EST-04.
+
 ## Cierre de estabilización · 28 de noviembre de 2026
 
 La rama `tesoriq/cierre-estabilizacion` parte de `c3b5665`. El indicador de usuarios ahora convierte los booleanos `True` y `False` en «Activo» e «Inactivo». La regla de acceso y el estado que se guarda en la base siguen siendo los mismos.

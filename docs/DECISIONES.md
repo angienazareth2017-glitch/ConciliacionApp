@@ -34,3 +34,15 @@ Las decisiones BI-001 a BI-006 recogen el alcance previamente aprobado. BI-007 a
 | BI-014 | Aprobada funcionalmente · implementación pendiente | Mantener los movimientos sin clasificar visibles en los análisis financieros. |
 
 Cada decisión nueva debería registrar su responsable, alternativas consideradas, fecha y evidencia que motivó la aprobación. Los criterios comprobables se mantienen en [REQUERIMIENTOS.md](REQUERIMIENTOS.md) y [PRUEBAS.md](PRUEBAS.md).
+
+## Aprobación técnica de Banking Intelligence V0.1 · 29 de noviembre de 2026
+
+Angie aprobó las siguientes decisiones del [diseño BI-02](BI_V01_TECHNICAL_DESIGN.md) publicado en [el commit `638fc05`](https://github.com/angienazareth2017-glitch/ConciliacionApp/commit/638fc05fb72cc27f6e786d6360240327e53140a1).
+
+| Decisión | Alcance aprobado |
+| --- | --- |
+| Identidad y deduplicación | Distinguir un movimiento de sus observaciones. Reconocer recargas, usar el ID bancario confiable o una correspondencia explícita y reservar los candidatos ambiguos para revisión. Conservar pagos legítimos con fecha e importe iguales. [Contrato](BI_MOVEMENT_CONTRACT.md) |
+| Perfil CSV inicial | Usar UTF-8, coma como delimitador, fechas ISO, punto decimal e importe firmado en los archivos sintéticos de referencia. Conservar referencias como texto y separar las incidencias de entrada. [Datos de prueba](BI_TEST_CASES.md#datos-de-prueba) |
+| Taxonomía y evidencia | Usar naturaleza, actividad, categoría y subcategoría. Explicar sugerencias con reglas locales y confianza cualitativa. Conservar las partidas sin clasificar y señalar las contradicciones para revisión. [Taxonomía y reglas](BI_CLASSIFICATION_TAXONOMY.md) |
+
+La implementación del piloto, su ejecución de pruebas y la aceptación de estabilización siguen registradas en el [roadmap](ROADMAP.md#secuencia-de-banking-intelligence). El piloto conserva el alcance de una cuenta sintética en VES y clasificación de solo lectura.

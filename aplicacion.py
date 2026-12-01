@@ -43,6 +43,7 @@ from seguridad import (
     cambiar_estado_usuario, guardar_historial, cargar_historial, eliminar_historial,
     actualizar_historial,
 )
+from vista_historial_bi import RUTA_HISTORIAL_BI, cuenta_piloto, render_historial_bi
 
 # Cliente OpenAI moderno (requiere openai>=1.0.0)
 try:
@@ -927,6 +928,8 @@ menu_proceso = st.session_state.get("menu_proceso", "Dashboard")
 if menu_proceso == "Usuarios" and not es_admin:
     menu_proceso = "Bancos y Cuentas"
 nombre_usuario = st.session_state.get("nombre_usuario", st.session_state.get("usuario", "Usuario"))
+sesion_bi = {"autenticado": st.session_state.autenticado, "usuario_id": usuario_vigente["id"]}
+cuenta_bi = cuenta_piloto(sesion_bi)
 
 with st.sidebar:
     render_marca()
@@ -935,7 +938,7 @@ with st.sidebar:
             '<strong>Cuenta individual</strong>'
             '<small>Empresas y grupos · Próximamente</small>'
         )
-    render_navegacion(menu_proceso, ir_a_menu)
+    render_navegacion(menu_proceso, ir_a_menu, historial_bi=cuenta_bi is not None)
     with st.container(key="salida_tesoriq"):
         st.caption(f"Sesión: {nombre_usuario}")
         st.caption(f"Perfil: {st.session_state.get('rol_usuario', 'usuario').capitalize()}")
@@ -1080,6 +1083,9 @@ elif menu_proceso == "Bancos y Cuentas":
                         )
             if total_mostradas == 0:
                 st.info("No se encontraron cuentas que coincidan con la búsqueda.")
+
+elif menu_proceso == RUTA_HISTORIAL_BI and cuenta_bi is not None:
+    render_historial_bi(operar_bd, sesion_bi, cuenta_bi)
 
 elif menu_proceso in PROXIMAMENTE or menu_proceso == "Estados de cuenta":
     render_banner(menu_proceso, "Próximamente")
