@@ -1,0 +1,7 @@
+Asiento,Linea,Fecha,Moneda,Importe,Rol,CuentaContable,RefBanco,Anulado
+AS-001,01,2026-01-08,VES,1000.00,banco_contable,BANCO-SIM,0007,no
+AS-001,02,2026-01-08,VES,-1000.00,contrapartida,CXC-SIM,0007,no
+AS-008,01,2026-01-13,VES,-70.00,banco_contable,BANCO-SIM,0013,no
+AS-008,02,2026-01-13,VES,70.00,contrapartida,IVA-SIM,0013,no
+AS-999,01,2026-01-17,VES,42.00,banco_contable,BANCO-SIM,9999,no
+AS-999,02,2026-01-17,VES,-42.00,contrapartida,CXC-SIM,9999,no

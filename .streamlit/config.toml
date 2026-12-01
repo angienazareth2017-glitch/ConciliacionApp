@@ -1,0 +1,30 @@
+[server]
+enableStaticServing = true
+
+[theme]
+base = "dark"
+primaryColor = "#238458"
+backgroundColor = "#171A18"
+secondaryBackgroundColor = "#222A25"
+textColor = "#F4F6F4"
+linkColor = "#8CE0B5"
+borderColor = "#5A7064"
+dataframeHeaderBackgroundColor = "#25352C"
+showWidgetBorder = true
+font = "Inter"
+headingFont = "Manrope"
+
+[theme.sidebar]
+backgroundColor = "#10251D"
+secondaryBackgroundColor = "#1D382C"
+borderColor = "#5A7064"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter.woff2"
+weight = "100 900"
+
+[[theme.fontFaces]]
+family = "Manrope"
+url = "app/static/fonts/manrope.woff2"
+weight = "200 800"

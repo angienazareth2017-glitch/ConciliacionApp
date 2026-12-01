@@ -1,0 +1,63 @@
+{
+  "etiqueta": "Cierre sintético BI V0.1",
+  "fecha_cierre": "2026-01-20 00:00:00",
+  "pares_cerrados": 1,
+  "banco_pendiente": 3,
+  "libros_pendiente": 0,
+  "libros_anulados": 0,
+  "movs_banco_raw": [
+    {
+      "id": "B-00001",
+      "origen": "banco",
+      "fecha": "2026-01-08",
+      "monto": "1000.00",
+      "descripcion": "Transferencia",
+      "referencia": "0007",
+      "moneda": "VES"
+    },
+    {
+      "id": "B-00002",
+      "origen": "banco",
+      "fecha": "2026-01-09",
+      "monto": "-15.00",
+      "descripcion": "Comisión mantenimiento cuenta",
+      "referencia": "0008",
+      "moneda": "VES"
+    },
+    {
+      "id": "B-00003",
+      "origen": "banco",
+      "fecha": "2026-01-12",
+      "monto": "-100.00",
+      "descripcion": "Transferencia",
+      "referencia": "0012",
+      "moneda": "VES"
+    },
+    {
+      "id": "B-00004",
+      "origen": "banco",
+      "fecha": "2026-01-12",
+      "monto": "-100.00",
+      "descripcion": "Transferencia",
+      "referencia": "0012",
+      "moneda": "VES"
+    }
+  ],
+  "movs_libros_raw": [
+    {
+      "id": "L-00001",
+      "origen": "libros",
+      "fecha": "2026-01-08",
+      "monto": "1000.00",
+      "descripcion": "Línea de banco contable sintética",
+      "referencia": "0007",
+      "moneda": "VES"
+    }
+  ],
+  "consolidado_rows": [
+    {
+      "Banco - Monto": 1000.0,
+      "Marca Conciliación": "Conciliado (C1)"
+    }
+  ]
+}

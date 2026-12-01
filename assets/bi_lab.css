@@ -1,0 +1,43 @@
+[data-testid="stAppViewContainer"] .block-container { padding-top: 3.28rem; max-width: 92rem; }
+[data-testid="stAppDeployButton"] { display: none; }
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: 2.55rem; }
+[data-testid="stSidebar"] p { color: var(--bi-secundario); }
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p { color: var(--bi-secundario) !important; opacity: 1; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label p { color: var(--bi-texto); }
+[data-testid="stMarkdownContainer"] h2 { padding-bottom: .28rem; }
+:is([data-testid="stSidebar"], [data-testid="stMain"]) :is(button, input):focus-visible {
+    outline: 2px solid var(--bi-menta);
+    outline-offset: 2px;
+}
+
+.bi-marca { margin: 0.5rem 0 1rem; }
+.bi-firma { display: flex; align-items: center; gap: .55rem; }
+.bi-logo {
+    position: relative;
+    display: block;
+    width: 8.3rem;
+    aspect-ratio: 4.25;
+    overflow: hidden;
+    border-radius: .36rem;
+    background: #FFF;
+}
+.bi-logo img {
+    position: absolute;
+    width: 115%;
+    max-width: none;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -47.5%);
+}
+.bi-edicion { color: var(--bi-menta); font-size: .72rem; font-weight: 800; letter-spacing: .10em; }
+.bi-marca p { margin: .5rem 0 0; font-size: .79rem; }
+
+.st-key-bi_lateral .bi-scope { padding: 1rem .85rem; border-top: 1px solid var(--bi-borde); }
+.bi-scope strong, .bi-scope small { display: block; }
+.bi-scope strong { font-size: .9rem; color: var(--bi-texto); }
+.bi-scope small { font-size: .81rem; color: var(--bi-secundario); margin-top: .35rem; }
+
+@media (max-width: 760px) {
+    [data-testid="stAppViewContainer"] .block-container { padding: 3.3rem .9rem 1.6rem; }
+}

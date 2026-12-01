@@ -1,0 +1,13 @@
+IdBanco,Fecha,Moneda,Importe,Descripcion,Referencia,Contraparte,Comprobante,ReversaDe
+BN-001,2026-01-08,VES,1000.00,Transferencia,0007,,,
+BN-002,2026-01-09,VES,-15.00,Comisión mantenimiento cuenta,0008,,,
+BN-003,2026-01-10,VES,-200.00,Pago IVA período ficticio,0009,,,
+BN-004,2026-01-11,VES,-500.00,Pago nómina quincena 01,0010,,,
+BN-005,2026-01-11,VES,-300.00,Traspaso propio,0011,CTA-SIM-AUX,TRP-05,
+BN-006,2026-01-12,VES,-100.00,Transferencia,0012,,,
+BN-007,2026-01-12,VES,-100.00,Transferencia,0012,,,
+BN-008,2026-01-13,VES,-70.00,Pago nómina lote 07,0013,,,
+BN-009,2026-01-14,VES,15.00,Reverso comisión,0014,,,BN-002
+BN-010,2026-01-14,VES,800.00,Desembolso préstamo P-SIM-9,0015,,,
+BN-011,2026-01-15,VES,-240.00,Compra de activo equipo ficticio,0016,,,
+BN-012,2026-01-15,VES,-12.00,Comisión de financiamiento préstamo P-SIM-9,0017,,,
